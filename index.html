@@ -290,6 +290,7 @@
 
   /* ---------- steps ---------- */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .perks{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
   .step{display:flex;flex-direction:column;gap:9px;}
   .step .no{
     font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.1em;
@@ -477,6 +478,7 @@
   }
   @media (max-width:480px){
     .two-f{grid-template-columns:1fr;}
+    .perks{grid-template-columns:1fr !important;}
     .announce{font-size:.8rem;}
     .announce .pip{display:none;}
     .brand{font-size:.9rem;}
@@ -515,6 +517,7 @@
     .hero-photo{aspect-ratio:4/5;max-height:62vh;object-position:center 38%;}
     .two{grid-template-columns:1fr;}
     .steps{grid-template-columns:1fr;gap:22px;}
+    .perks{grid-template-columns:1fr 1fr;gap:22px;}
     .about{grid-template-columns:1fr;gap:20px;}
     .faq{grid-template-columns:1fr;}
     .dl{grid-template-columns:1fr;gap:20px;padding:26px 24px;}
@@ -753,6 +756,29 @@
           <p data-i18n="about.p3">Voor Nederlands werk ik met een eigen leerlijn van A0 tot C1, per grammaticaonderdeel opgebouwd, met uitleg, oefeningen en de fouten die bijna iedereen maakt.</p>
         </div>
       </div>
+      <div class="sec-head prices-head" id="inbegrepen">
+        <span class="eyebrow" data-i18n="perk.eyebrow">Inbegrepen</span>
+        <h2 data-i18n="perk.h2">Je krijgt meer dan 50 minuten les</h2>
+        <p data-i18n="perk.p">Een taal leer je vooral tussen de lessen door. Daarom zit dit bij de prijs van je privélessen in.</p>
+      </div>
+      <div class="perks">
+        <div class="step">
+          <h3 data-i18n="perk.1.h">Persoonlijk huiswerk</h3>
+          <p data-i18n="perk.1.p">Na de les krijg je huiswerk dat ik voor jou maak, over wat we hebben gedaan en wat jij nog lastig vindt.</p>
+        </div>
+        <div class="step">
+          <h3 data-i18n="perk.2.h">Je voortgang in beeld</h3>
+          <p data-i18n="perk.2.p">Ik houd bij wat je al kunt en waar het nog misgaat. Daar stem ik de volgende les op af.</p>
+        </div>
+        <div class="step">
+          <h3 data-i18n="perk.3.h">Een eigen oefensite</h3>
+          <p data-i18n="perk.3.p">Tussen de lessen oefen je online op mijn eigen site, met oefeningen die ik zelf maak.</p>
+        </div>
+        <div class="step">
+          <h3 data-i18n="perk.4.h">Oefenen op jouw manier</h3>
+          <p data-i18n="perk.4.p">Wil je vooral spreken, luisteren of schrijven? We kiezen samen een manier van oefenen die je volhoudt.</p>
+        </div>
+      </div>
       <div class="sec-head prices-head" id="prijzen">
         <span class="eyebrow" data-i18n="price.eyebrow">Prijzen</span>
         <h2 data-i18n="price.h2">Vooraf duidelijk, voordeliger per pakket</h2>
@@ -761,9 +787,9 @@
         <div class="price-panel">
           <h3 data-i18n="price.nl.h">Volwassenen</h3>
           <div class="prow"><span class="what" data-i18n="price.nl.1">Proefles<small data-i18n="price.nl.1s">25 minuten, kennismaking en niveaubepaling</small></span><span class="amt">€ 10</span></div>
-          <div class="prow"><span class="what" data-i18n="price.nl.2">Losse les<small data-i18n="price.nl.2s">55 minuten, één op één</small></span><span class="amt">€ 60</span></div>
+          <div class="prow"><span class="what" data-i18n="price.nl.2">Losse les<small data-i18n="price.nl.2s">50 minuten, één op één</small></span><span class="amt">€ 60</span></div>
           <div class="prow"><span class="what" data-i18n="price.nl.7">Korte les<small data-i18n="price.nl.7s">25 minuten, één op één</small></span><span class="amt">€ 30</span></div>
-          <div class="prow"><span class="what" data-i18n="price.nl.3">Pakket van 5 lessen<small data-i18n="price.nl.3s">€ 57 per les van 55 minuten</small></span><span class="amt">€ 285</span></div>
+          <div class="prow"><span class="what" data-i18n="price.nl.3">Pakket van 5 lessen<small data-i18n="price.nl.3s">€ 57 per les van 50 minuten</small></span><span class="amt">€ 285</span></div>
           <div class="prow best"><span class="what" data-i18n="price.nl.4">Pakket van 10 lessen<small data-i18n="price.nl.4s">€ 54 per les, meest gekozen</small></span><span class="amt">€ 540</span></div>
           <div class="prow"><span class="what" data-i18n="price.nl.5">Groepsles<small data-i18n="price.nl.5s">Per persoon per les, maximaal zes deelnemers</small></span><span class="amt">€ 25</span></div>
           <div class="prow"><span class="what" data-i18n="price.nl.6">Zakelijk en incompany<small data-i18n="price.nl.6s">Op factuur, offerte op maat</small></span><span class="amt" data-i18n="price.from85">vanaf € 85</span></div>
@@ -778,7 +804,7 @@
           <div class="prow"><span class="what" data-i18n="price.kids.5">Vast wekelijks moment<small data-i18n="price.kids.5s">Zelfde dag en tijd, het hele schooljaar</small></span><span class="amt" data-i18n="price.incl">inbegrepen</span></div>
         </div>
       </div>
-      <p class="fineprint"><strong data-i18n="price.kids.note">Pakketten met korte lessen van 25 minuten: 5 lessen € 140, 10 lessen € 270.</strong><br><strong data-i18n="price.en.note">Engelse les geef ik alleen op aanvraag, vanaf € 35 per les van 55 minuten.</strong></p>
+      <p class="fineprint"><strong data-i18n="price.kids.note">Pakketten met korte lessen van 25 minuten: 5 lessen € 140, 10 lessen € 270.</strong><br><strong data-i18n="price.en.note">Engelse les geef ik alleen op aanvraag, vanaf € 35 per les van 50 minuten.</strong></p>
       <p class="fineprint" data-i18n="price.fine">Lessen gaan via Zoom of Google Meet. Betalen kan per pakket, vooraf, via bankoverschrijving of een betaallink. Tot 24 uur van tevoren verzetten is gratis. Pakketten zijn zes maanden geldig.</p>
     </div>
   </section>
@@ -963,7 +989,7 @@ var COURSE = {
   start:    "2027-01-11",   // eerste les (jaar-maand-dag)
   deadline: "2026-12-20",   // uiterlijk dan hoort iedereen of de groep doorgaat
   weeks:    8,              // aantal lessen (één per week)
-  minutes:  55,
+  minutes:  50,
   price:    25,             // per persoon per les
   max:      6,
   min:      4,
@@ -1020,7 +1046,7 @@ var T = {
     "serv.kids.3":"Keeping reading, spelling and vocabulary at level",
     "serv.kids.4":"Preparing for school tests and exams in Dutch",
     "serv.kids.5":"Lessons of 50 minutes, or 25 minutes for children under 9",
-    "price.en.note":"I teach English on request only, from € 35 per 55-minute lesson.",
+    "price.en.note":"I teach English on request only, from € 35 per 50-minute lesson.",
     "nav.cta":"WhatsApp","nav.aanbod":"Lessons","nav.prijzen":"Prices","nav.over":"About me",
     "hero.eyebrow":"Online Dutch lessons",
     "hero.h1":"Learn the Dutch you'll actually use on Monday",
@@ -1058,13 +1084,24 @@ var T = {
     "about.p2":"These days I ride a motorcycle through South America and teach online, to students in Europe and Latin America. I speak seven languages, so I know how to explain one, and I also know exactly how it feels to be stuck in the middle of learning one.",
     "about.p3":"For Dutch I work from my own curriculum, A0 to C1, built grammar point by grammar point, with explanations, exercises and the mistakes almost everyone makes.",
     "video.watch":"Watch the video",
+    "perk.eyebrow":"Included",
+    "perk.h2":"You get more than a 50-minute lesson",
+    "perk.p":"Most of a language is learned between lessons. That's why all of this is included in the price of your private lessons.",
+    "perk.1.h":"Personal homework",
+    "perk.1.p":"After the lesson you get homework I make for you, based on what we did and what you still find hard.",
+    "perk.2.h":"Your progress, tracked",
+    "perk.2.p":"I keep track of what you can already do and where it still goes wrong. The next lesson builds on that.",
+    "perk.3.h":"My own practice site",
+    "perk.3.p":"Between lessons you practise online on my own site, with exercises I make myself.",
+    "perk.4.h":"Practice that suits you",
+    "perk.4.p":"Want to focus on speaking, listening or writing? Together we pick a way of practising you'll stick with.",
     "price.eyebrow":"Prices",
     "price.h2":"Clear up front, cheaper per package",
     "price.intro":"You buy a package in advance and schedule the lessons at your own pace. Packages cost less per lesson.",
     "price.nl.1":"Trial lesson","price.nl.1s":"25 minutes, introduction and level check",
-    "price.nl.2":"Single lesson","price.nl.2s":"55 minutes, one-to-one",
+    "price.nl.2":"Single lesson","price.nl.2s":"50 minutes, one-to-one",
     "price.nl.7":"Short lesson","price.nl.7s":"25 minutes, one-to-one",
-    "price.nl.3":"Package of 5 lessons","price.nl.3s":"€ 57 per 55-minute lesson",
+    "price.nl.3":"Package of 5 lessons","price.nl.3s":"€ 57 per 50-minute lesson",
     "price.nl.4":"Package of 10 lessons","price.nl.4s":"€ 54 per lesson, most popular",
     "price.nl.5":"Group lesson","price.nl.5s":"Per person per lesson, six people maximum",
     "price.nl.6":"Business and in-company","price.nl.6s":"Invoiced, quote on request",
@@ -1130,7 +1167,7 @@ var T = {
     "serv.kids.3":"Mantener la lectura, la ortografía y el vocabulario al nivel",
     "serv.kids.4":"Preparación para pruebas y exámenes escolares de neerlandés",
     "serv.kids.5":"Clases de 50 minutos, o de 25 minutos para menores de 9 años",
-    "price.en.note":"Doy clases de inglés solo a petición, desde € 35 por clase de 55 minutos.",
+    "price.en.note":"Doy clases de inglés solo a petición, desde € 35 por clase de 50 minutos.",
     "nav.cta":"WhatsApp","nav.aanbod":"Clases","nav.prijzen":"Precios","nav.over":"Sobre mí",
     "hero.eyebrow":"Clases de neerlandés en línea",
     "hero.h1":"Aprende el neerlandés que vas a usar el lunes",
@@ -1168,13 +1205,24 @@ var T = {
     "about.p2":"Ahora recorro Sudamérica en moto y doy clases en línea a alumnos de Europa y de América Latina. Hablo siete idiomas, así que no solo sé explicar una lengua: sé perfectamente lo que se siente al estar en medio del proceso y no entender nada.",
     "about.p3":"Para el neerlandés trabajo con mi propio programa de A0 a C1, construido punto de gramática por punto de gramática, con explicaciones, ejercicios y los errores que comete casi todo el mundo.",
     "video.watch":"Ver el vídeo",
+    "perk.eyebrow":"Incluido",
+    "perk.h2":"Recibes más que una clase de 50 minutos",
+    "perk.p":"Un idioma se aprende sobre todo entre clase y clase. Por eso todo esto está incluido en el precio de tus clases individuales.",
+    "perk.1.h":"Tarea personalizada",
+    "perk.1.p":"Después de la clase recibes tarea que preparo para ti, sobre lo que hemos visto y lo que todavía te cuesta.",
+    "perk.2.h":"Seguimiento de tu progreso",
+    "perk.2.p":"Llevo un registro de lo que ya sabes hacer y de dónde fallas todavía. A partir de ahí preparo la siguiente clase.",
+    "perk.3.h":"Mi propia web de práctica",
+    "perk.3.p":"Entre clases practicas en línea en mi propia web, con ejercicios que hago yo mismo.",
+    "perk.4.h":"Practicar a tu manera",
+    "perk.4.p":"¿Prefieres centrarte en hablar, escuchar o escribir? Elegimos juntos una forma de practicar que puedas mantener.",
     "price.eyebrow":"Precios",
     "price.h2":"Claros desde el principio, más baratos por paquete",
     "price.intro":"El paquete se paga por adelantado y las clases las agendas a tu ritmo. Por paquete, cada clase sale más barata.",
     "price.nl.1":"Clase de prueba","price.nl.1s":"25 minutos, presentación y prueba de nivel",
-    "price.nl.2":"Clase suelta","price.nl.2s":"55 minutos, individual",
+    "price.nl.2":"Clase suelta","price.nl.2s":"50 minutos, individual",
     "price.nl.7":"Clase corta","price.nl.7s":"25 minutos, individual",
-    "price.nl.3":"Paquete de 5 clases","price.nl.3s":"€ 57 por clase de 55 minutos",
+    "price.nl.3":"Paquete de 5 clases","price.nl.3s":"€ 57 por clase de 50 minutos",
     "price.nl.4":"Paquete de 10 clases","price.nl.4s":"€ 54 por clase, el más elegido",
     "price.nl.5":"Clase en grupo","price.nl.5s":"Por persona y clase, máximo seis participantes",
     "price.nl.6":"Empresas e in-company","price.nl.6s":"Con factura, presupuesto a medida",
