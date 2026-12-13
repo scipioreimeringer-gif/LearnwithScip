@@ -29,10 +29,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;800&family=Karla:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
 <style>
   :root{
+    color-scheme:only light;   /* altijd licht, ook op apparaten in donkere modus */
     --ground:#ffffff;
     --tint:#eef3f2;
     --surface:#ffffff;
-    --ink:#0f2a2e;
+    --ink:#1d4347;
     --muted:#5a706d;
     --teal:#0a6b66;
     --teal-deep:#084f4b;
@@ -46,36 +47,6 @@
     --quote:"Newsreader",Georgia,serif;
     --radius:4px;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --ground:#0b1514;
-      --tint:#111e1c;
-      --surface:#131f1e;
-      --ink:#e6eeeb;
-      --muted:#93a8a4;
-      --teal:#53beb3;
-      --teal-deep:#7fd4ca;
-      --teal-soft:#16302d;
-      --coral:#f0876c;
-      --coral-soft:#32201b;
-      --line:#233230;
-      --line-strong:#354a47;
-    }
-  }
-  :root[data-theme="dark"]{
-    --ground:#0b1514;
-    --tint:#111e1c;
-    --surface:#131f1e;
-    --ink:#e6eeeb;
-    --muted:#93a8a4;
-    --teal:#53beb3;
-    --teal-deep:#7fd4ca;
-    --teal-soft:#16302d;
-    --coral:#f0876c;
-    --coral-soft:#32201b;
-    --line:#233230;
-    --line-strong:#354a47;
-  }
 
   body{
     background:var(--ground);
@@ -87,9 +58,9 @@
   }
   *{box-sizing:border-box}
   h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.12;text-wrap:balance;letter-spacing:-0.02em;}
-  h1{font-size:clamp(2.1rem,5.4vw,3.5rem);font-weight:800;}
-  h2{font-size:clamp(1.55rem,3.6vw,2.2rem);font-weight:800;}
-  h3{font-size:1.18rem;font-weight:700;letter-spacing:-0.01em;}
+  h1{font-size:clamp(2.1rem,5.4vw,3.5rem);font-weight:600;}
+  h2{font-size:clamp(1.55rem,3.6vw,2.2rem);font-weight:600;}
+  h3{font-size:1.18rem;font-weight:600;letter-spacing:-0.01em;}
   h4{font-size:.98rem;font-weight:600;letter-spacing:0;}
   p{margin:0;}
   ul{margin:0;padding:0;list-style:none;}
@@ -313,7 +284,7 @@
   .prow .what{font-size:.95rem;}
   .prow .what small{display:block;color:var(--muted);font-size:.8rem;line-height:1.35;}
   .prow .amt{
-    font-family:var(--display);font-weight:700;font-size:1.05rem;white-space:nowrap;
+    font-family:var(--display);font-weight:600;font-size:1.05rem;white-space:nowrap;
     font-variant-numeric:tabular-nums;
   }
   .prow.best .amt{color:var(--teal);}
@@ -453,7 +424,7 @@
   .q-fill{height:100%;width:0;background:var(--teal);border-radius:100px;transition:width .25s ease;}
   .q-count{font-size:.82rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
   .q-ask{font-size:.88rem;font-weight:700;color:var(--coral);}
-  .q-prompt{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,4vw,1.7rem);line-height:1.3;letter-spacing:-0.01em;margin:6px 0 20px;}
+  .q-prompt{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,4vw,1.7rem);line-height:1.3;letter-spacing:-0.01em;margin:6px 0 20px;}
   .q-prompt .gap{display:inline-block;min-width:2.6em;border-bottom:3px solid var(--coral);margin:0 .12em;}
   .q-opts{display:grid;gap:10px;}
   .q-opt{font:inherit;text-align:left;width:100%;padding:13px 15px;border-radius:var(--radius);border:1px solid var(--line-strong);background:var(--ground);color:var(--ink);font-size:1rem;cursor:pointer;display:flex;gap:12px;align-items:center;}
