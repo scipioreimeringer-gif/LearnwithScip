@@ -15,107 +15,142 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;800&family=Karla:wght@400;500;700&display=swap">
 <style>
   :root{color-scheme:only light;--ground:#fff;--tint:#eef3f2;--ink:#1d4347;--muted:#5a706d;--teal:#0a6b66;--teal-deep:#084f4b;--teal-soft:#dbeae8;--coral:#d0523a;--coral-dark:#b8432d;--coral-soft:#fae5df;--line:#dbe4e2;--line-strong:#b8c9c5;
-    --display:"Epilogue","Trebuchet MS",sans-serif;--body:"Karla",system-ui,sans-serif;--radius:4px}
+    --display:"Epilogue","Trebuchet MS",sans-serif;--body:"Karla",system-ui,sans-serif;--radius:12px}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
-  h1{font-size:clamp(1.9rem,4.6vw,2.8rem)} h2{font-size:1.3rem} p{margin:0} a{color:inherit}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2{font-family:var(--display);font-weight:600;margin:0;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+  h2{font-size:clamp(1.5rem,3vw,2rem)} h2:focus{outline:none} p{margin:0} a{color:inherit}
   [hidden]{display:none!important}
-  .shell{max-width:1060px;margin:0 auto;padding:0 22px}
-  header.bar{border-bottom:1px solid var(--line);background:#fff}
-  .bar-in{display:flex;align-items:center;gap:16px;padding-block:12px;flex-wrap:wrap}
-  .brand{font-family:var(--display);font-weight:800;font-size:1.02rem;letter-spacing:-.02em;margin-right:auto;text-decoration:none;display:flex;align-items:center;gap:9px}
-  .dot{width:9px;height:9px;border-radius:50%;background:var(--coral)}
-  .back{font-family:var(--display);font-weight:500;font-size:.9rem;text-decoration:none;color:var(--muted)} .back:hover{color:var(--ink)}
-  .langs{display:flex;gap:2px;border:1px solid var(--line-strong);border-radius:100px;padding:2px}
-  .langs button{font:inherit;font-size:.76rem;font-weight:700;letter-spacing:.06em;background:none;border:0;color:var(--muted);padding:6px 12px;border-radius:100px;cursor:pointer}
-  .langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
-  :focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-  main.shell{padding-block:clamp(32px,5vw,56px) 72px}
-  .lead{color:var(--muted);font-size:1.08rem;max-width:56ch;margin-top:12px}
-  .cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;margin-top:34px;align-items:start}
-  .card{background:var(--tint);border-radius:var(--radius);padding:22px 24px;position:sticky;top:20px}
-  .card dl{margin:14px 0 0;display:grid;gap:12px} .card dt{font-size:.84rem;color:var(--muted)} .card dd{margin:0;font-weight:700}
-  .card .terms{font-size:.88rem;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line-strong)}
-  .block+.block{margin-top:38px;padding-top:34px;border-top:1px solid var(--line)}
-  .tz{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.94rem;color:var(--muted)}
-  select,input,textarea{font:inherit;color:inherit;background:#fff;border:1px solid var(--line-strong);border-radius:var(--radius);padding:10px 12px;width:100%;min-height:46px}
-  .tz select{width:auto;max-width:100%;min-height:40px;padding:6px 10px}
-  .month{display:flex;align-items:center;justify-content:space-between;margin:20px 0 8px} .month strong{font-family:var(--display);font-weight:600}
-  .month strong::first-letter{text-transform:uppercase}
-  .nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:#fff;font-size:1.2rem;line-height:1;cursor:pointer;color:inherit} .nav:disabled{opacity:.3;cursor:default}
-  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px} .cal span{text-align:center;font-size:.78rem;color:var(--muted);padding:4px 0}
-  .day{font:inherit;min-height:46px;border-radius:var(--radius);border:1px solid transparent;background:none;color:#93a4a1;padding:0}
-  .day:not(:disabled){background:var(--teal-soft);color:var(--teal-deep);font-weight:700;cursor:pointer} .day:not(:disabled):hover{border-color:var(--teal)}
-  .day[aria-pressed="true"],.time[aria-pressed="true"]{background:var(--teal)!important;color:#fff!important;border-color:var(--teal)!important}
-  .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:16px}
-  .time{font:inherit;font-weight:700;min-height:46px;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff;color:inherit;cursor:pointer;font-variant-numeric:tabular-nums} .time:hover{border-color:var(--teal)}
-  .form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px} .form label{display:grid;gap:5px;font-weight:700;font-size:.94rem;align-content:start} .form .wide{grid-column:1/-1} .form small{font-weight:400;color:var(--muted)}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+  .page{display:grid;grid-template-columns:minmax(320px,42%) minmax(0,1fr);min-height:100vh;min-height:100dvh}
+  .photo{position:sticky;top:0;height:100vh;height:100dvh;background:#c8693f url("/book/scipio.jpg") 34% 40%/cover;display:flex;flex-direction:column;justify-content:space-between;color:#fff;padding:26px 34px 36px;isolation:isolate}
+  .photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,52,50,.5) 0,rgba(6,52,50,0) 22%,rgba(6,52,50,0) 46%,rgba(6,52,50,.9) 88%)}
+  .brand{font-family:var(--display);font-weight:800;letter-spacing:-.02em;text-decoration:none;display:inline-flex;align-items:center;gap:9px;align-self:flex-start}
+  .dot{width:9px;height:9px;border-radius:50%;background:#ff8a70}
+  .photo h1{font-size:clamp(2.1rem,3.9vw,3.3rem)}
+  .photo .lead{margin-top:12px;max-width:36ch;font-size:1.08rem}
+  .facts-top{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .facts-top span{background:rgba(255,255,255,.94);color:var(--teal-deep);font-weight:700;border-radius:100px;padding:6px 14px;font-size:.95rem}
+
+  main{padding:24px clamp(20px,5vw,72px) 64px;display:flex;flex-direction:column}
+  .top{display:flex;justify-content:flex-end;margin-bottom:clamp(20px,6vh,64px)}
+  .langs{display:flex;gap:2px;background:var(--tint);border-radius:100px;padding:3px}
+  .langs button{font:inherit;font-size:.82rem;font-weight:700;background:none;border:0;color:var(--muted);padding:7px 13px;border-radius:100px;cursor:pointer}
+  .langs button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(8,79,75,.18)}
+  .work{width:100%;max-width:600px;margin:0 auto}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:34px}
+  .steps button{font:inherit;font-size:.9rem;font-weight:700;text-align:left;color:var(--muted);background:none;border:0;border-top:4px solid var(--line);padding:9px 0 4px;min-height:44px;cursor:pointer}
+  .steps button:disabled{cursor:default} .steps .done{border-color:var(--teal);color:var(--teal)} .steps [aria-current]{border-color:var(--coral);color:var(--ink)}
+  .hint{color:var(--muted);margin-top:8px}
+  .step{animation:in .28s ease-out} @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+  .lvl{font:inherit;text-align:left;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;background:var(--tint);border:2px solid transparent;border-radius:var(--radius);padding:16px;color:inherit;cursor:pointer;transition:background .15s,border-color .15s}
+  .lvl b{grid-row:1/3;font-family:var(--display);font-weight:600;font-size:1rem;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--teal)}
+  .lvl strong{font-size:1.04rem;line-height:1.25;align-self:end} .lvl small{font-size:.92rem;color:var(--muted);line-height:1.3;align-self:start}
+  .lvl:hover{background:var(--teal-soft)} .lvl[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal)} .lvl[aria-pressed="true"] b{background:var(--teal);color:#fff}
+
+  .month{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px} .month strong{font-family:var(--display);font-weight:600;font-size:1.1rem} .month strong::first-letter{text-transform:uppercase}
+  .nav{width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);font-size:1.3rem;line-height:1;cursor:pointer;color:inherit} .nav:hover{background:var(--teal-soft)} .nav:disabled{opacity:.35;cursor:default}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px} .cal span{text-align:center;font-size:.84rem;color:var(--muted);padding:4px 0}
+  .day{font:inherit;min-height:48px;border-radius:var(--radius);border:0;background:none;color:#667c79;padding:0}
+  .day:not(:disabled){background:var(--teal-soft);color:var(--teal-deep);font-weight:700;cursor:pointer} .day:not(:disabled):hover{background:#c3dcd9}
+  .day[aria-pressed="true"],.time[aria-pressed="true"]{background:var(--teal)!important;color:#fff!important}
+  .times-h{font-family:var(--display);font-weight:600;font-size:1.1rem;margin-top:26px;display:block}
+  .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+  .time{font:inherit;font-weight:700;min-height:50px;border:0;border-radius:var(--radius);background:var(--teal-soft);color:var(--teal-deep);cursor:pointer;font-variant-numeric:tabular-nums} .time:hover{background:#c3dcd9}
+  .tz{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px;font-size:.94rem;color:var(--muted)}
+  select,input,textarea{font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line-strong);border-radius:var(--radius);padding:11px 14px;width:100%;min-height:50px}
+  input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+  .tz select{width:auto;max-width:100%;min-height:44px;padding:6px 10px;border-color:var(--line)}
+
+  .sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .sum button{font:inherit;font-weight:700;border:0;background:var(--teal-soft);color:var(--teal-deep);border-radius:100px;padding:9px 16px;min-height:44px;cursor:pointer;text-align:left} .sum button:hover{background:#c3dcd9} .sum u{font-weight:400;margin-left:8px}
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:24px} .form label{display:grid;gap:6px;font-weight:700;align-content:start} .form .wide{grid-column:1/-1} .form em{font-style:normal;font-weight:400;color:var(--muted)}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  .btn{display:inline-flex;justify-content:center;align-items:center;font-family:var(--display);font-weight:600;font-size:.95rem;padding:13px 22px;border-radius:100px;border:1px solid transparent;text-decoration:none;cursor:pointer;min-height:46px}
-  .btn-primary{background:var(--coral);color:#fff} .btn-primary:hover{background:var(--coral-dark)} .btn-ghost{border-color:var(--line-strong);background:#fff;color:var(--ink)} .btn:disabled{opacity:.55;cursor:wait}
-  .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
-  .msg{background:var(--coral-soft);border-radius:var(--radius);padding:12px 16px;margin-top:18px}
-  .state{max-width:640px} .state h1{margin-bottom:14px}
-  .facts{margin:22px 0;padding:18px 22px;background:var(--tint);border-radius:var(--radius);display:grid;gap:4px} .facts strong{font-family:var(--display);font-weight:600;font-size:1.1rem} .facts strong::first-letter{text-transform:uppercase}
-  .pay{border:2px solid var(--coral);border-radius:var(--radius);padding:20px 22px;margin:22px 0} .pay pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0;font-weight:700}
-  .quiet{color:var(--muted);font-size:.92rem;margin-top:16px}
-  @media(max-width:820px){.cols{grid-template-columns:1fr;gap:28px}.card{position:static;order:-1}}
-  @media(max-width:520px){.form{grid-template-columns:1fr}.btn{width:100%}.back{display:none}.shell,main.shell{padding-inline:16px}}
+  .btn{display:inline-flex;justify-content:center;align-items:center;font-family:var(--display);font-weight:600;font-size:1.02rem;padding:15px 28px;border-radius:100px;border:0;text-decoration:none;cursor:pointer;min-height:54px}
+  .btn-primary{background:var(--coral);color:#fff} .btn-primary:hover{background:var(--coral-dark)} .btn-ghost{background:var(--tint);color:var(--ink)} .btn-ghost:hover{background:var(--teal-soft)} .btn:disabled{opacity:.55;cursor:wait}
+  .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center}
+  .msg{background:var(--coral-soft);border-radius:var(--radius);padding:14px 18px;margin-top:20px}
+  .quiet{color:var(--muted);font-size:.94rem;margin-top:16px}
+  .badge{width:72px;height:72px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;margin-bottom:22px} .badge svg{width:34px;height:34px}
+  .facts{margin:26px 0;padding:20px 24px;background:var(--tint);border-radius:var(--radius);display:grid;gap:4px} .facts strong{font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.25} .facts strong::first-letter{text-transform:uppercase}
+  .pay{background:var(--coral-soft);border-radius:var(--radius);padding:20px 24px;margin:0 0 26px} .pay h2{font-size:1.15rem} .pay pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+  .view{margin-top:12px}
+
+  @media(max-width:900px){
+    .page{display:block} .photo{position:relative;height:auto;min-height:330px;padding:18px 20px 24px;background-position:50% 34%;background-size:cover}
+    .photo::after{background:linear-gradient(180deg,rgba(6,52,50,.55) 0,rgba(6,52,50,0) 30%,rgba(6,52,50,.1) 42%,rgba(6,52,50,.92) 92%)}
+    .photo .lead{display:none} .facts-top{margin-top:12px}
+    main{padding:20px 20px 56px} .top{position:absolute;top:13px;right:16px;margin:0;z-index:2} .langs{background:rgba(255,255,255,.88)} .langs button{padding:7px 10px}
+    .steps{margin-bottom:26px}
+  }
+  @media(max-width:520px){.levels{gap:10px} .lvl{grid-template-columns:1fr;padding:14px;row-gap:2px;align-content:start} .lvl b{grid-row:auto;width:42px;height:42px;font-size:.92rem;margin-bottom:8px} .cal{gap:4px} .form{grid-template-columns:1fr} .btn{width:100%}}
+  @media(prefers-reduced-motion:reduce){.step{animation:none}}
 </style>
 </head>
 <body>
-<header class="bar"><div class="shell bar-in">
-  <a class="brand" href="/"><span class="dot"></span>Scipio Reimeringer</a>
-  <a class="back" href="/" data-t="back"></a>
-  <div class="langs" role="group" aria-label="Taal / Language / Idioma"><button type="button" data-lang="nl">NL</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div>
-</div></header>
-
-<main class="shell">
+<div class="page">
+<header class="photo">
+  <a class="brand" href="/" id="home"><span class="dot"></span>Scipio Reimeringer</a>
+  <div><h1 id="bh"></h1><p class="lead" id="bl"></p><div class="facts-top" id="facts-top" hidden><span id="c-min"></span><span id="c-price"></span></div></div>
+</header>
+<main>
+  <div class="top"><div class="langs" role="group" aria-label="Taal / Language / Idioma"><button type="button" data-lang="nl" lang="nl" aria-label="Nederlands">NL</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="es" lang="es" aria-label="Español">ES</button></div></div>
+  <div class="work">
   <p id="loading" role="status" data-t="loading"></p>
 
-  <div id="closed" class="state" hidden><h1 data-t="closedH"></h1><p data-t="closedP"></p><div class="acts"><a class="btn btn-primary wa" target="_blank" rel="noopener" data-t="wa"></a></div></div>
+  <div id="closed" hidden><h2 data-t="closedH"></h2><p class="hint" data-t="closedP"></p><div class="acts"><a class="btn btn-primary wa" target="_blank" rel="noopener" data-t="wa"></a></div></div>
 
   <div id="booking" hidden>
-    <h1 id="bh"></h1><p class="lead" id="bl"></p>
-    <div class="cols">
-      <div>
-        <section class="block" aria-labelledby="h-day">
-          <h2 id="h-day" data-t="pickDay"></h2>
-          <label class="tz"><span data-t="tz"></span><select id="tz"></select></label>
-          <div class="month"><button type="button" class="nav" id="prev">&lsaquo;</button><strong id="month" aria-live="polite"></strong><button type="button" class="nav" id="next">&rsaquo;</button></div>
-          <div class="cal" id="cal"></div>
-          <p class="msg" id="none" data-t="none" hidden></p>
-        </section>
-        <section class="block" id="s-time" aria-labelledby="h-time" hidden><h2 id="h-time"></h2><div class="times" id="times"></div></section>
-        <section class="block" id="s-form" aria-labelledby="h-form" hidden>
-          <h2 id="h-form" data-t="details"></h2>
-          <form id="form" class="form">
-            <label><span data-t="first"></span><input name="first_name" autocomplete="given-name" maxlength="60" required></label>
-            <label><span data-t="last"></span><input name="last_name" autocomplete="family-name" maxlength="80" required></label>
-            <label class="wide"><span data-t="email"></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-            <label><span data-t="level"></span><select name="level" id="level" required></select></label>
-            <label class="wide"><span data-t="goal"></span><textarea name="goal" rows="3" maxlength="1000" required></textarea></label>
-            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-            <p class="wide quiet" data-t="privacy"></p>
-          </form>
-        </section>
-        <section id="s-go" hidden><div class="acts"><button type="button" class="btn btn-primary" id="go"></button><button type="button" class="btn btn-ghost" id="stop" data-t="stop" hidden></button></div></section>
-        <p class="msg" id="err" role="alert" hidden></p>
+    <nav class="steps" id="steps"><button type="button" data-step="1" data-t="s1"></button><button type="button" data-step="2" data-t="s2"></button><button type="button" data-step="3" data-t="s3"></button></nav>
+    <p class="msg" id="err" role="alert" style="margin:0 0 22px" hidden></p>
+
+    <section class="step" id="step1" hidden>
+      <h2 tabindex="-1" data-t="q1"></h2><p class="hint" data-t="q1p"></p>
+      <div class="levels" id="levels"></div>
+    </section>
+
+    <section class="step" id="step2" hidden>
+      <h2 tabindex="-1" id="q2"></h2><p class="hint" id="q2p"></p>
+      <div id="has-times">
+        <div class="month"><button type="button" class="nav" id="prev">&lsaquo;</button><strong id="month" aria-live="polite"></strong><button type="button" class="nav" id="next">&rsaquo;</button></div>
+        <div class="cal" id="cal"></div>
+        <div id="s-time" hidden><strong class="times-h" id="h-time"></strong><div class="times" id="times"></div></div>
+        <label class="tz"><span data-t="tz"></span><select id="tz"></select></label>
       </div>
-      <aside class="card"><h2 data-t="lesson"></h2><dl><div><dt data-t="duration"></dt><dd id="c-min"></dd></div><div><dt data-t="price"></dt><dd id="c-price"></dd></div><div id="c-when" hidden><dt data-t="chosen"></dt><dd id="c-date"></dd></div></dl><p class="terms" id="c-terms"></p></aside>
-    </div>
+      <div id="none" hidden><p class="msg" data-t="none"></p><div class="acts"><a class="btn btn-primary wa" target="_blank" rel="noopener" data-t="wa"></a></div></div>
+      <div class="acts" id="s-move" hidden><button type="button" class="btn btn-primary" id="go-move"></button><button type="button" class="btn btn-ghost" id="stop" data-t="stop"></button></div>
+    </section>
+
+    <section class="step" id="step3" hidden>
+      <h2 tabindex="-1" data-t="q3"></h2>
+      <div class="sum"><button type="button" data-step="2"><span id="c-date"></span><u data-t="change"></u></button><button type="button" data-step="1"><span id="c-level"></span><u data-t="change"></u></button></div>
+      <form id="form" class="form">
+        <label><span data-t="first"></span><input name="first_name" autocomplete="given-name" maxlength="60" required></label>
+        <label><span data-t="last"></span><input name="last_name" autocomplete="family-name" maxlength="80" required></label>
+        <label class="wide"><span data-t="email"></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label class="wide"><span><span data-t="goal"></span> <em data-t="optional"></em></span><textarea name="goal" rows="2" maxlength="1000"></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="wide"><button type="submit" class="btn btn-primary" id="go"></button><p class="quiet" id="c-terms"></p><p class="quiet" data-t="privacy"></p></div>
+      </form>
+    </section>
   </div>
 
-  <div id="mine" class="state" hidden>
-    <h1 id="m-h"></h1><p id="m-p"></p>
-    <div class="facts" id="m-facts"><strong id="m-date"></strong><span id="m-sub"></span></div>
+  <div id="mine" class="step" hidden>
+    <div class="badge" id="m-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path id="m-icon" d=""/></svg></div>
+    <h2 id="m-h" tabindex="-1"></h2><p class="hint" id="m-p"></p>
+    <div class="facts"><strong id="m-date"></strong><span id="m-sub"></span></div>
     <div class="pay" id="m-pay" hidden><h2 id="m-due"></h2><pre id="m-info"></pre></div>
     <div class="acts"><button type="button" class="btn btn-primary" id="m-paid" data-t="paid"></button><button type="button" class="btn btn-primary" id="m-join" data-t="join"></button><button type="button" class="btn btn-ghost" id="m-move" data-t="move"></button><button type="button" class="btn btn-ghost" id="m-cancel" data-t="cancel"></button><a class="btn btn-primary" id="m-again" href="/book" data-t="again"></a></div>
     <p class="msg" id="m-err" role="alert" hidden></p>
     <p class="quiet" id="m-note"></p>
   </div>
+  </div>
 </main>
+</div>
 
 <script>
 (function(){
@@ -127,33 +162,33 @@
   var WHATSAPP = "31641728755";
 
   var T = {
-    nl:{title:"Proefles boeken",back:"Terug naar de website",loading:"Even laden…",closedH:"Online boeken kan nu even niet",closedP:"Stuur me een bericht op WhatsApp, dan plannen we samen een proefles.",wa:"Plan via WhatsApp",
-      h:"Boek een proefles",l:"We maken kennis, bepalen je niveau en bespreken wat je wilt bereiken. Kies een tijd die jou past.",mh:"Kies een nieuwe tijd",ml:"Je oude tijd blijft staan tot je de nieuwe bevestigt.",
-      pickDay:"Kies een dag",tz:"Tijden in",none:"Er zijn nu geen vrije tijden. Stuur me een bericht op WhatsApp.",pickTime:"Kies een tijd op {0}",details:"Jouw gegevens",first:"Voornaam",last:"Achternaam",email:"E-mailadres",level:"Je niveau nu",goal:"Wat wil je bereiken?",
-      levels:["Weet ik niet","Beginner (A0)","A1","A2","B1","B2","C1"],privacy:"Ik gebruik je gegevens alleen om je les te plannen en te geven.",go:"Reserveer deze tijd",goFree:"Boek deze les",goMove:"Verplaats naar deze tijd",busy:"Even geduld…",stop:"Laat staan",
-      lesson:"Proefles Nederlands",duration:"Duur",price:"Prijs",chosen:"Jouw tijd",min:"{0} minuten, online",terms:"Je les staat vast na je betaling. Je hebt {0} uur om te betalen, bij een les op korte termijn wat minder. Gratis verplaatsen of annuleren kan tot {1} uur vooraf.",
+    nl:{s1:"Niveau",s2:"Tijd",s3:"Jouw gegevens",q1:"Hoe goed is je Nederlands nu?",q1p:"Ongeveer is goed genoeg.",q2:"Wanneer heb je tijd?",q2p:"Kies een groene dag en daarna een tijd.",q3:"Bijna klaar. Wie ben je?",change:"wijzig",optional:"(mag leeg blijven)",payLater:"Je krijgt van mij een bericht met hoe je kunt betalen.",title:"Proefles boeken",loading:"Even laden…",closedH:"Online boeken kan nu even niet",closedP:"Stuur me een bericht op WhatsApp, dan plannen we samen een proefles.",wa:"Plan via WhatsApp",
+      h:"Boek een proefles",l:"We maken kennis, ik hoor hoe je Nederlands is en je weet daarna wat je nodig hebt.",mh:"Kies een nieuwe tijd",ml:"Je oude tijd blijft staan tot je de nieuwe bevestigt.",
+      tz:"Tijden in",none:"Er zijn nu geen vrije tijden. Stuur me een bericht op WhatsApp.",pickTime:"Kies een tijd op {0}",first:"Voornaam",last:"Achternaam",email:"E-mailadres",goal:"Wat wil je bereiken?",
+      levels:[["Beginner (A0)","A0","Helemaal nieuw","Ik begin vanaf nul"],["A1","A1","Een beetje","Losse woorden en zinnen"],["A2","A2","Simpele gesprekken","In de winkel, met de buren"],["B1","B1","Ik red me goed","Op mijn werk en thuis"],["B2","B2+","Bijna vloeiend","Ik wil het nog beter"],["Weet ik niet","?","Weet ik niet","Dat ontdekken we samen"]],privacy:"Ik gebruik je gegevens alleen om je les te plannen en te geven.",go:"Reserveer deze tijd",goFree:"Boek deze les",goMove:"Verplaats naar deze tijd",busy:"Even geduld…",stop:"Laat staan",
+      min:"{0} minuten, online",terms:"Je les staat vast na je betaling. Gratis verplaatsen of annuleren kan tot {0} uur vooraf.",
       pendingH:"Je tijd is gereserveerd",pendingP:"Betaal om je les vast te zetten. Zonder betaling vervalt de reservering vanzelf.",due:"Betaal {0} vóór {1}",paid:"Ik heb betaald",
       reportedH:"Bedankt, ik controleer je betaling",reportedP:"Zodra het bedrag binnen is, bevestig ik je les. Je tijd blijft zolang voor je gereserveerd.",confirmedH:"Je proefles staat vast",confirmedP:"Tot dan! Kom op het afgesproken moment terug naar deze pagina en open de les.",
       expiredH:"Je reservering is vervallen",expiredP:"Er kwam geen betaling op tijd binnen. Je kunt gewoon een nieuwe tijd kiezen.",declinedH:"Deze les gaat niet door",declinedP:"Heb je al betaald? Stuur me dan een bericht.",cancelledH:"Je proefles is geannuleerd",cancelledP:"Had je al betaald? Dan neem ik contact met je op over je geld.",
       join:"Open de les",move:"Verplaatsen",cancel:"Annuleren",again:"Kies een nieuwe tijd",sure:"Weet je zeker dat je deze proefles wilt annuleren?",keep:"Bewaar deze pagina als bladwijzer. Alleen via deze link kun je je les bekijken, verplaatsen of annuleren.",joinNote:"Log bij Lingavio in met het e-mailadres waarmee je hebt geboekt.",
       TAKEN:"Deze tijd is net bezet. Kies een andere tijd.",LIMIT:"Er staat al een proefles open op dit e-mailadres, of er zijn te veel pogingen gedaan. Stuur me gerust een bericht op WhatsApp.",INVALID:"Controleer je gegevens en probeer het opnieuw.",TOO_LATE:"Online wijzigen kan niet meer. Stuur me een bericht op WhatsApp.",GONE:"Deze reservering is al vervallen of geannuleerd.",NOT_FOUND:"Deze link klopt niet (meer).",UNAVAILABLE:"Ik kan mijn agenda nu niet controleren. Probeer het over een paar minuten opnieuw.",ERROR:"Er ging iets mis. Controleer je internet en probeer het opnieuw.",
       prev:"Vorige maand",next:"Volgende maand"},
-    en:{title:"Book a trial lesson",back:"Back to the website",loading:"Loading…",closedH:"Online booking is closed right now",closedP:"Send me a message on WhatsApp and we'll plan a trial lesson together.",wa:"Plan on WhatsApp",
-      h:"Book a trial lesson",l:"We get to know each other, find your level and talk about what you want to achieve. Pick a time that suits you.",mh:"Choose a new time",ml:"Your old time stays yours until you confirm the new one.",
-      pickDay:"Choose a day",tz:"Times in",none:"There are no free times right now. Send me a message on WhatsApp.",pickTime:"Choose a time on {0}",details:"Your details",first:"First name",last:"Last name",email:"E-mail address",level:"Your current level",goal:"What do you want to achieve?",
-      levels:["I don't know","Beginner (A0)","A1","A2","B1","B2","C1"],privacy:"I only use your details to plan and teach your lesson.",go:"Reserve this time",goFree:"Book this lesson",goMove:"Move to this time",busy:"One moment…",stop:"Keep it as it is",
-      lesson:"Dutch trial lesson",duration:"Duration",price:"Price",chosen:"Your time",min:"{0} minutes, online",terms:"Your lesson is confirmed after payment. You have {0} hours to pay, a little less for a lesson at short notice. You can move or cancel free of charge until {1} hours before.",
+    en:{s1:"Level",s2:"Time",s3:"Your details",q1:"How good is your Dutch now?",q1p:"A rough guess is fine.",q2:"When do you have time?",q2p:"Pick a green day, then a time.",q3:"Almost done. Who are you?",change:"change",optional:"(optional)",payLater:"I'll send you a message explaining how to pay.",title:"Book a trial lesson",loading:"Loading…",closedH:"Online booking is closed right now",closedP:"Send me a message on WhatsApp and we'll plan a trial lesson together.",wa:"Plan on WhatsApp",
+      h:"Book a trial lesson",l:"We get to know each other, I hear how your Dutch is, and afterwards you know what you need.",mh:"Choose a new time",ml:"Your old time stays yours until you confirm the new one.",
+      tz:"Times in",none:"There are no free times right now. Send me a message on WhatsApp.",pickTime:"Choose a time on {0}",first:"First name",last:"Last name",email:"E-mail address",goal:"What do you want to achieve?",
+      levels:[["Beginner (A0)","A0","Completely new","I'm starting from zero"],["A1","A1","A little","Single words and phrases"],["A2","A2","Simple conversations","At the shop, with neighbours"],["B1","B1","I manage well","At work and at home"],["B2","B2+","Almost fluent","I want to get even better"],["Weet ik niet","?","I don't know","We'll find out together"]],privacy:"I only use your details to plan and teach your lesson.",go:"Reserve this time",goFree:"Book this lesson",goMove:"Move to this time",busy:"One moment…",stop:"Keep it as it is",
+      min:"{0} minutes, online",terms:"Your lesson is confirmed after payment. You can move or cancel free of charge until {0} hours before.",
       pendingH:"Your time is reserved",pendingP:"Pay to confirm your lesson. Without payment the reservation expires automatically.",due:"Pay {0} before {1}",paid:"I have paid",
       reportedH:"Thank you, I'm checking your payment",reportedP:"I'll confirm your lesson as soon as the money arrives. Your time stays reserved until then.",confirmedH:"Your trial lesson is confirmed",confirmedP:"See you then! Come back to this page at the agreed time and open the lesson.",
       expiredH:"Your reservation has expired",expiredP:"No payment arrived in time. You can simply choose a new time.",declinedH:"This lesson will not take place",declinedP:"Have you already paid? Send me a message.",cancelledH:"Your trial lesson is cancelled",cancelledP:"Had you already paid? I'll contact you about your money.",
       join:"Open the lesson",move:"Move",cancel:"Cancel",again:"Choose a new time",sure:"Are you sure you want to cancel this trial lesson?",keep:"Bookmark this page. This link is the only way to view, move or cancel your lesson.",joinNote:"Log in to Lingavio with the e-mail address you booked with.",
       TAKEN:"This time has just been taken. Please choose another one.",LIMIT:"There is already an open trial lesson for this e-mail address, or there were too many attempts. Feel free to message me on WhatsApp.",INVALID:"Please check your details and try again.",TOO_LATE:"It is too late to change this online. Send me a message on WhatsApp.",GONE:"This reservation has already expired or been cancelled.",NOT_FOUND:"This link is not valid (any more).",UNAVAILABLE:"I can't check my calendar right now. Please try again in a few minutes.",ERROR:"Something went wrong. Check your connection and try again.",
       prev:"Previous month",next:"Next month"},
-    es:{title:"Reservar una clase de prueba",back:"Volver a la web",loading:"Cargando…",closedH:"Ahora no se puede reservar en línea",closedP:"Escríbeme por WhatsApp y planeamos juntos una clase de prueba.",wa:"Reservar por WhatsApp",
-      h:"Reserva una clase de prueba",l:"Nos conocemos, vemos tu nivel y hablamos de lo que quieres conseguir. Elige la hora que te venga bien.",mh:"Elige una nueva hora",ml:"Tu hora anterior sigue reservada hasta que confirmes la nueva.",
-      pickDay:"Elige un día",tz:"Horas en",none:"Ahora no hay horas libres. Escríbeme por WhatsApp.",pickTime:"Elige una hora el {0}",details:"Tus datos",first:"Nombre",last:"Apellidos",email:"Correo electrónico",level:"Tu nivel actual",goal:"¿Qué quieres conseguir?",
-      levels:["No lo sé","Principiante (A0)","A1","A2","B1","B2","C1"],privacy:"Solo uso tus datos para planificar y dar tu clase.",go:"Reservar esta hora",goFree:"Reservar esta clase",goMove:"Cambiar a esta hora",busy:"Un momento…",stop:"Dejarla como está",
-      lesson:"Clase de prueba de neerlandés",duration:"Duración",price:"Precio",chosen:"Tu hora",min:"{0} minutos, en línea",terms:"Tu clase queda confirmada tras el pago. Tienes {0} horas para pagar, algo menos si la clase es pronto. Puedes cambiar o cancelar gratis hasta {1} horas antes.",
+    es:{s1:"Nivel",s2:"Hora",s3:"Tus datos",q1:"¿Cómo es tu neerlandés ahora?",q1p:"Una idea aproximada basta.",q2:"¿Cuándo tienes tiempo?",q2p:"Elige un día verde y luego una hora.",q3:"Casi listo. ¿Quién eres?",change:"cambiar",optional:"(opcional)",payLater:"Te enviaré un mensaje con cómo puedes pagar.",title:"Reservar una clase de prueba",loading:"Cargando…",closedH:"Ahora no se puede reservar en línea",closedP:"Escríbeme por WhatsApp y planeamos juntos una clase de prueba.",wa:"Reservar por WhatsApp",
+      h:"Reserva una clase de prueba",l:"Nos conocemos, escucho cómo es tu neerlandés y después sabes qué necesitas.",mh:"Elige una nueva hora",ml:"Tu hora anterior sigue reservada hasta que confirmes la nueva.",
+      tz:"Horas en",none:"Ahora no hay horas libres. Escríbeme por WhatsApp.",pickTime:"Elige una hora el {0}",first:"Nombre",last:"Apellidos",email:"Correo electrónico",goal:"¿Qué quieres conseguir?",
+      levels:[["Beginner (A0)","A0","Empiezo ahora","Desde cero"],["A1","A1","Un poco","Palabras y frases sueltas"],["A2","A2","Charlas sencillas","En la tienda, con vecinos"],["B1","B1","Me defiendo bien","En el trabajo y en casa"],["B2","B2+","Casi fluido","Quiero mejorar aún más"],["Weet ik niet","?","No lo sé","Lo descubrimos juntos"]],privacy:"Solo uso tus datos para planificar y dar tu clase.",go:"Reservar esta hora",goFree:"Reservar esta clase",goMove:"Cambiar a esta hora",busy:"Un momento…",stop:"Dejarla como está",
+      min:"{0} minutos, en línea",terms:"Tu clase queda confirmada tras el pago. Puedes cambiar o cancelar gratis hasta {0} horas antes.",
       pendingH:"Tu hora está reservada",pendingP:"Paga para confirmar la clase. Sin pago, la reserva caduca automáticamente.",due:"Paga {0} antes del {1}",paid:"Ya he pagado",
       reportedH:"Gracias, estoy comprobando tu pago",reportedP:"Confirmaré tu clase en cuanto llegue el dinero. Hasta entonces tu hora sigue reservada.",confirmedH:"Tu clase de prueba está confirmada",confirmedP:"¡Hasta entonces! Vuelve a esta página a la hora acordada y abre la clase.",
       expiredH:"Tu reserva ha caducado",expiredP:"No llegó ningún pago a tiempo. Puedes elegir otra hora.",declinedH:"Esta clase no se realizará",declinedP:"¿Ya has pagado? Escríbeme.",cancelledH:"Tu clase de prueba está cancelada",cancelledP:"¿Ya habías pagado? Te escribiré sobre tu dinero.",
@@ -163,7 +198,8 @@
   };
   var LOC = {nl:"nl-NL",en:"en-GB",es:"es-ES"};
   var $ = function(id){ return document.getElementById(id); };
-  var lang = "nl", tz = "Europe/Amsterdam", cfg = null, slots = [], month = null, day = null, pick = null, mine = null, moving = false, busy = false, closed = false, errKey = "";
+  var lang = "nl", tz = "Europe/Amsterdam", cfg = null, slots = [], month = null, day = null, pick = null, mine = null, moving = false, busy = false, closed = false, errKey = "", step = 1, level = "", shown = "";
+  var PAY_LATER = "Je krijgt van mij bericht hoe je kunt betalen.";   // zo slaat Lingavio "geen vaste betaalgegevens" op
   var draft = "";   // geheim van deze boeking; nog een keer klikken na een storing geeft zo nooit een tweede les
   try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; }catch(e){}
 
@@ -188,20 +224,34 @@
     document.querySelectorAll("[data-t]").forEach(function(e){ e.textContent = tr(e.dataset.t); });
     document.querySelectorAll("[data-lang]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
     document.querySelectorAll("a.wa").forEach(function(a){ a.href = "https://wa.me/" + WHATSAPP; });
-    var lv = $("level"), old = lv.selectedIndex; lv.innerHTML = ""; T[lang].levels.forEach(function(x, i){ lv.add(new Option(x, T.nl.levels[i])); }); lv.selectedIndex = Math.max(0, old);
     var view = closed ? "closed" : token() && !moving ? (mine ? "mine" : "loading") : cfg ? "booking" : "loading";
     ["loading","closed","booking","mine"].forEach(function(v){ $(v).hidden = v !== view; });
     var box = view === "mine" ? $("m-err") : $("err"); $("err").hidden = $("m-err").hidden = true;
     if(errKey && (view === "mine" || view === "booking")){ box.textContent = tr(errKey); box.hidden = false; }
+    $("bh").textContent = tr(moving ? "mh" : "h"); $("bl").textContent = tr(moving ? "ml" : "l");
+    $("home").title = "learnwithscip.com"; $("facts-top").hidden = !cfg;
     if(view === "booking") showBooking(); if(view === "mine") showMine();
+    // bij een nieuwe stap: lezen en typen gaan verder bij de nieuwe vraag
+    var now = view + (view === "booking" ? step : view === "mine" ? mine.status : ""), h = view === "booking" ? $("step" + step).querySelector("h2") : view === "mine" ? $("m-h") : null;
+    if(shown && shown !== now && h){ h.focus({preventScroll:true}); var y = $("booking").getBoundingClientRect().top; if(view === "booking" && y < 0) scrollTo({top:scrollY + y - 16}); }
+    if(h) shown = now;
   }
   function showBooking(){
-    $("bh").textContent = tr(moving ? "mh" : "h"); $("bl").textContent = tr(moving ? "ml" : "l");
-    $("c-min").textContent = tr("min", cfg.minutes); $("c-price").textContent = money(cfg.price_cents, cfg.currency); $("c-terms").textContent = tr("terms", cfg.pay_hours, cfg.change_hours);
+    $("c-min").textContent = tr("min", cfg.minutes); $("c-price").textContent = money(cfg.price_cents, cfg.currency); $("c-terms").textContent = cfg.price_cents ? tr("terms", cfg.change_hours) : "";
+    if(moving) step = 2; else if(!level) step = 1; else if(step === 3 && slots.indexOf(pick) < 0) step = 2;
+    $("steps").hidden = moving;
+    document.querySelectorAll("#steps button").forEach(function(b){ var n = +b.dataset.step; b.className = n < step ? "done" : ""; b.disabled = busy || n > 1 && !level || n > 2 && !pick; if(n === step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    [1,2,3].forEach(function(n){ $("step" + n).hidden = n !== step; });
+    var lv = $("levels"), opts = T[lang].levels; lv.innerHTML = "";
+    opts.forEach(function(o){ var b = document.createElement("button"); b.type = "button"; b.className = "lvl"; b.setAttribute("aria-pressed", String(level === o[0]));
+      [["b",o[1]],["strong",o[2]],["small",o[3]]].forEach(function(x){ var e = document.createElement(x[0]); e.textContent = x[1]; b.appendChild(e); });
+      b.onclick = function(){ level = o[0]; errKey = ""; step = pick ? 3 : 2; show(); }; lv.appendChild(b);
+      if(level === o[0]) $("c-level").textContent = o[2]; });
+    $("q2").textContent = tr(moving ? "mh" : "q2"); $("q2p").textContent = tr(moving ? "ml" : "q2p");
     $("prev").setAttribute("aria-label", tr("prev")); $("next").setAttribute("aria-label", tr("next"));
     var by = {}; slots.forEach(function(s){ (by[key(s)] = by[key(s)] || []).push(s); });
     var days = Object.keys(by).sort();
-    $("none").hidden = days.length > 0;
+    $("none").hidden = days.length > 0; $("has-times").hidden = !days.length;
     if(!by[day]){ day = null; } if(slots.indexOf(pick) < 0) pick = null;
     var first = (days[0] || key(Date.now())).slice(0, 7), last = (days[days.length - 1] || first).slice(0, 7);
     if(!month || month < first || month > last) month = day ? day.slice(0, 7) : first;
@@ -211,24 +261,27 @@
     cal.innerHTML = "";
     for(var i = 0; i < 7; i++){ var h = document.createElement("span"); h.textContent = fmt(Date.UTC(2024, 0, 1 + i), {weekday:"short",timeZone:"UTC"}); cal.appendChild(h); }
     var total = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-    for(var d = 1; d <= total; d++){ (function(d){
+    // de eerste maand begint bij de week met de eerste vrije dag: voorbije weken nemen geen plek in
+    var from = 1; if(month === first && days[0]){ var fd = +days[0].slice(8); from = Math.max(1, fd - (new Date(Date.UTC(y, m, fd)).getUTCDay() + 6) % 7); }
+    for(var d = from; d <= total; d++){ (function(d){
       var k = month + "-" + String(d).padStart(2, "0"), b = document.createElement("button"); b.type = "button"; b.className = "day"; b.textContent = d; b.disabled = !by[k];
       b.setAttribute("aria-label", fmt(Date.UTC(y, m, d), {weekday:"long",day:"numeric",month:"long",timeZone:"UTC"})); b.setAttribute("aria-pressed", String(day === k));
-      if(d === 1) b.style.gridColumnStart = (start.getUTCDay() + 6) % 7 + 1;
+      if(d === from && d === 1) b.style.gridColumnStart = (start.getUTCDay() + 6) % 7 + 1;
       b.onclick = function(){ day = k; pick = null; errKey = ""; show(); $("s-time").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth",block:"nearest"}); };
       cal.appendChild(b); })(d); }
     $("s-time").hidden = !day; var box = $("times"); box.innerHTML = "";
     if(day){ $("h-time").textContent = tr("pickTime", fmt(by[day][0], {weekday:"long",day:"numeric",month:"long"}));
-      by[day].forEach(function(s){ var b = document.createElement("button"); b.type = "button"; b.className = "time"; b.textContent = fmt(s, {hour:"2-digit",minute:"2-digit"}); b.setAttribute("aria-pressed", String(pick === s)); b.onclick = function(){ pick = s; errKey = ""; show(); }; box.appendChild(b); }); }
-    $("s-form").hidden = moving || !pick; $("s-go").hidden = !pick && !moving; $("go").hidden = !pick; $("stop").hidden = !moving;
-    $("go").textContent = tr(busy ? "busy" : moving ? "goMove" : cfg.price_cents ? "go" : "goFree"); $("go").disabled = busy;
-    $("c-when").hidden = !pick; if(pick) $("c-date").textContent = long(pick);
+      by[day].forEach(function(s){ var b = document.createElement("button"); b.type = "button"; b.className = "time"; b.textContent = fmt(s, {hour:"2-digit",minute:"2-digit"}); b.setAttribute("aria-pressed", String(pick === s)); b.onclick = function(){ pick = s; errKey = ""; if(!moving) step = 3; show(); }; box.appendChild(b); }); }
+    $("s-move").hidden = !moving; $("go-move").hidden = !pick; $("go-move").textContent = tr(busy ? "busy" : "goMove");
+    $("go").textContent = tr(busy ? "busy" : cfg.price_cents ? "go" : "goFree"); $("go").disabled = $("go-move").disabled = busy;
+    if(pick) $("c-date").textContent = long(pick);
   }
   function showMine(){
     var b = mine, s = b.status, active = s === "pending" || s === "reported" || s === "confirmed";
     $("m-h").textContent = tr(s + "H"); $("m-p").textContent = tr(s + "P");
     $("m-date").textContent = long(b.starts_at); $("m-sub").textContent = tr("min", Math.round((Date.parse(b.ends_at) - Date.parse(b.starts_at)) / 60000)) + " · " + tz.replace(/_/g, " ");
-    $("m-pay").hidden = s !== "pending"; if(s === "pending"){ $("m-due").textContent = tr("due", money(b.price_cents, b.currency), long(b.payment_due)); $("m-info").textContent = b.payment_info || ""; }
+    $("m-pay").hidden = s !== "pending"; if(s === "pending"){ $("m-due").textContent = tr("due", money(b.price_cents, b.currency), long(b.payment_due)); $("m-info").textContent = !b.payment_info || b.payment_info === PAY_LATER ? tr("payLater") : b.payment_info; }
+    $("m-badge").hidden = !active; $("m-icon").setAttribute("d", s === "confirmed" ? "M5 12.5l4.5 4.5L19 7.5" : "M12 6v6l4 2.5M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z");
     $("m-paid").hidden = s !== "pending"; $("m-join").hidden = !b.can_join; $("m-move").hidden = $("m-cancel").hidden = !b.can_change; $("m-again").hidden = active;
     ["m-paid","m-join","m-move","m-cancel"].forEach(function(i){ $(i).disabled = busy; });
     $("m-note").textContent = active ? tr("keep") + (b.can_join ? " " + tr("joinNote") : "") : "";
@@ -248,17 +301,20 @@
   }
   function own(body){ busy = true; errKey = ""; show(); body.token = token(); return call(body).then(function(r){ busy = false; return r; }); }
 
-  $("go").onclick = function(){
+  $("go-move").onclick = function(){
     if(busy || !pick) return;
-    if(moving) return own({action:"move",start:pick}).then(function(r){ mine = r; moving = false; pick = null; show(); scrollTo(0, 0); }).catch(retry);
-    var f = $("form"); if(!f.reportValidity()) return;
+    own({action:"move",start:pick}).then(function(r){ mine = r; moving = false; pick = null; show(); scrollTo(0, 0); }).catch(retry);
+  };
+  $("form").onsubmit = function(e){
+    e.preventDefault(); var f = this;
+    if(busy || !pick || !level) return;
     draft = draft || secret(); var t = draft;
     busy = true; errKey = ""; show();
-    call({action:"book",token:t,start:pick,first_name:f.first_name.value,last_name:f.last_name.value,email:f.email.value,level:f.level.value,goal:f.goal.value,website:f.website.value,timezone:tz,language:lang})
+    call({action:"book",token:t,start:pick,first_name:f.first_name.value,last_name:f.last_name.value,email:f.email.value,level:level,goal:f.goal.value,website:f.website.value,timezone:tz,language:lang})
       .then(function(r){ busy = false; draft = ""; mine = r; pick = null; history.replaceState(null, "", location.pathname + location.search + "#b=" + t); show(); scrollTo(0, 0); }).catch(retry);
   };
-  function retry(e){ if(e.message !== "TAKEN") return fail(e); loadSlots().catch(function(){}).then(function(){ fail(e); }); }
-  $("form").onsubmit = function(e){ e.preventDefault(); $("go").click(); };
+  function retry(e){ if(e.message !== "TAKEN") return fail(e); pick = null; loadSlots().catch(function(){}).then(function(){ step = 2; fail(e); }); }
+  document.querySelectorAll("[data-step]").forEach(function(b){ b.onclick = function(){ if(busy) return; step = +b.dataset.step; errKey = ""; show(); }; });
   $("stop").onclick = function(){ moving = false; pick = null; errKey = ""; show(); };
   $("m-paid").onclick = function(){ own({action:"paid"}).then(function(r){ mine = r; show(); }).catch(fail); };
   $("m-cancel").onclick = function(){ if(confirm(tr("sure"))) own({action:"cancel"}).then(function(r){ mine = r; show(); }).catch(fail); };
