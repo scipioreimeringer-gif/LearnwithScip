@@ -267,9 +267,12 @@
     font-family:var(--display);font-weight:600;font-size:1.05rem;white-space:nowrap;
     font-variant-numeric:tabular-nums;
   }
+  .prow .amt{text-align:right;}
+  .prow .amt small{display:block;font-family:var(--body);font-weight:400;font-size:.8rem;line-height:1.35;color:var(--muted);}
   .prow.best .amt{color:var(--teal);}
+  .prow.best .what small{font-weight:400;}
   .prow.best .what{font-weight:700;}
-  @media (max-width:400px){.price-panel{padding-inline:20px;} .prow .amt[data-i18n^="price.pl"]{white-space:normal;text-align:right;flex:none;width:5.2em;}}
+  @media (max-width:400px){.price-panel{padding-inline:20px;}}
   .calc{gap:18px;}
   .calc > h3{margin-bottom:0;}
   .calc fieldset{border:0;margin:0;padding:0;min-width:0;}
@@ -288,10 +291,17 @@
   .calc input:focus-visible + span{outline:2px solid var(--coral);outline-offset:2px;}
   .calc-hint{font-size:.85rem;color:var(--muted);margin-top:8px;}
   .calc > .calc-hint{margin-top:-8px;}
-  .calc-out{background:var(--tint);border-radius:var(--radius);padding:16px 18px;}
+  .calc-out{background:var(--tint);border-radius:var(--radius);padding:16px 18px;flex:1;display:flex;flex-direction:column;justify-content:center;}
   .calc-total strong{font-family:var(--display);font-weight:600;font-size:2rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
-  .calc-tip{font-size:.88rem;color:var(--teal-deep);margin-top:6px;}
-  .calc-total span{display:inline-block;}
+  .calc-tip{font-size:.88rem;color:var(--muted);margin-top:2px;}
+  .calc-total{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:4px;margin-bottom:6px;}
+  .calc-total strong{line-height:1.15;}
+  .calc-off{
+    margin-left:auto;align-self:center;padding:5px 12px;border-radius:100px;white-space:nowrap;
+    background:var(--teal);color:#fff;font-style:normal;font-weight:700;font-size:.88rem;font-variant-numeric:tabular-nums;
+  }
+  .calc-off:empty{display:none;}
+  @media (max-width:480px){.calc-off{margin-left:0;}}
   .calc .btn{justify-content:center;text-align:center;}
   .fineprint{font-size:.85rem;color:var(--muted);margin-top:18px;max-width:70ch;}
 
@@ -775,7 +785,7 @@
             <div class="calc-m"><label><input type="radio" name="calc-m" value="50" checked><span data-i18n="calc.50">50 minuten</span></label><label><input type="radio" name="calc-m" value="25"><span data-i18n="calc.25">25 minuten</span></label></div>
           </fieldset>
           <div class="calc-out" aria-live="polite">
-            <p class="calc-total"><strong id="calc-total">€ 248</strong> <span data-i18n="calc.pm">per maand</span></p>
+            <p class="calc-total"><strong id="calc-total">€ 248</strong> <span data-i18n="calc.pm">per maand</span> <em class="calc-off" id="calc-off">€ 12 korting</em></p>
             <p id="calc-line">Pakket van 4 lessen, € 62 per les</p>
             <p class="calc-tip" id="calc-tip"></p>
           </div>
@@ -786,9 +796,9 @@
           <h3 data-i18n="price.nl.h">Alle prijzen</h3>
           <div class="prow"><span class="what" data-i18n="price.nl.1">Proefles<small data-i18n="price.nl.1s">25 minuten, kennismaking en niveaubepaling</small></span><span class="amt">€ 10</span></div>
           <div class="prow"><span class="what" data-i18n="price.nl.2">Losse les<small data-i18n="price.nl.2s">50 minuten, één op één</small></span><span class="amt">€ 65</span></div>
-          <div class="prow"><span class="what" data-i18n="price.nl.3">Pakket van 4 lessen<small data-i18n="price.nl.3s">Eén keer per week</small></span><span class="amt" data-i18n="price.pl4">€&nbsp;62 per les</span></div>
-          <div class="prow"><span class="what" data-i18n="price.nl.7">Pakket van 8 lessen<small data-i18n="price.nl.7s">Twee keer per week</small></span><span class="amt" data-i18n="price.pl8">€&nbsp;60 per les</span></div>
-          <div class="prow best"><span class="what" data-i18n="price.nl.4">Pakket van 12 lessen<small data-i18n="price.nl.4s">Drie keer per week, het voordeligst</small></span><span class="amt" data-i18n="price.pl12">€&nbsp;58 per les</span></div>
+          <div class="prow"><span class="what" data-i18n="price.nl.3">Pakket van 4 lessen<small data-i18n="price.nl.3s">Eén keer per week, €&nbsp;12 korting</small></span><span class="amt" data-i18n="price.pl4">€&nbsp;62<small>per les</small></span></div>
+          <div class="prow"><span class="what" data-i18n="price.nl.7">Pakket van 8 lessen<small data-i18n="price.nl.7s">Twee keer per week, €&nbsp;40 korting</small></span><span class="amt" data-i18n="price.pl8">€&nbsp;60<small>per les</small></span></div>
+          <div class="prow best"><span class="what" data-i18n="price.nl.4">Pakket van 12 lessen<small data-i18n="price.nl.4s">Drie keer per week, €&nbsp;84 korting</small></span><span class="amt" data-i18n="price.pl12">€&nbsp;58<small>per les</small></span></div>
           <div class="prow"><span class="what" data-i18n="price.nl.5">Groepsles<small data-i18n="price.nl.5s">Per persoon per les, maximaal zes deelnemers</small></span><span class="amt">€ 25</span></div>
           <div class="prow"><span class="what" data-i18n="price.nl.6">Zakelijk en incompany<small data-i18n="price.nl.6s">Op factuur, offerte op maat</small></span><span class="amt" data-i18n="price.from85">vanaf € 85</span></div>
           <p class="calc-hint" data-i18n="price.same">Een les van 25 minuten kost de helft. Voor kinderen en jongeren gelden dezelfde prijzen.</p>
@@ -1022,7 +1032,7 @@ var T = {
     "calc.m":"How long is a lesson?","calc.50":"50 minutes","calc.25":"25 minutes","calc.pm":"per month",
     "calc.cta":"Request this on WhatsApp","calc.free":"No subscription: you pay per package, in advance.",
     "price.same":"A 25-minute lesson costs half. Prices for children and teenagers are the same.",
-    "price.pl4":"€&nbsp;62 per lesson","price.pl8":"€&nbsp;60 per lesson","price.pl12":"€&nbsp;58 per lesson",
+    "price.pl4":"€&nbsp;62","price.pl4s":"per lesson","price.pl8":"€&nbsp;60","price.pl8s":"per lesson","price.pl12":"€&nbsp;58","price.pl12s":"per lesson",
     "price.nl.h":"All prices",
     "serv.kids.h":"Children and teenagers",
     "serv.kids.sub":"For children growing up abroad or at school in the Netherlands.",
@@ -1086,8 +1096,8 @@ var T = {
     "price.intro":"You buy a package in advance and schedule the lessons at your own pace. Packages cost less per lesson.",
     "price.nl.1":"Trial lesson","price.nl.1s":"25 minutes, introduction and level check",
     "price.nl.2":"Single lesson","price.nl.2s":"50 minutes, one-to-one",
-    "price.nl.3":"Package of 4 lessons","price.nl.3s":"Once a week","price.nl.7":"Package of 8 lessons","price.nl.7s":"Twice a week",
-    "price.nl.4":"Package of 12 lessons","price.nl.4s":"Three times a week, best value",
+    "price.nl.3":"Package of 4 lessons","price.nl.3s":"Once a week, €&nbsp;12 discount","price.nl.7":"Package of 8 lessons","price.nl.7s":"Twice a week, €&nbsp;40 discount",
+    "price.nl.4":"Package of 12 lessons","price.nl.4s":"Three times a week, €&nbsp;84 discount",
     "price.nl.5":"Group lesson","price.nl.5s":"Per person per lesson, six people maximum",
     "price.nl.6":"Business and in-company","price.nl.6s":"Invoiced, quote on request",
     "price.from85":"from € 85","price.from65":"from € 65",
@@ -1139,7 +1149,7 @@ var T = {
     "calc.m":"¿Cuánto dura una clase?","calc.50":"50 minutos","calc.25":"25 minutos","calc.pm":"al mes",
     "calc.cta":"Pídelo por WhatsApp","calc.free":"Sin suscripción: pagas por paquete, por adelantado.",
     "price.same":"Una clase de 25 minutos cuesta la mitad. Para niños y adolescentes los precios son los mismos.",
-    "price.pl4":"€&nbsp;62 por clase","price.pl8":"€&nbsp;60 por clase","price.pl12":"€&nbsp;58 por clase",
+    "price.pl4":"€&nbsp;62","price.pl4s":"por clase","price.pl8":"€&nbsp;60","price.pl8s":"por clase","price.pl12":"€&nbsp;58","price.pl12s":"por clase",
     "price.nl.h":"Todos los precios",
     "serv.kids.h":"Niños y adolescentes",
     "serv.kids.sub":"Para niños que crecen en el extranjero o que van a la escuela en los Países Bajos.",
@@ -1203,8 +1213,8 @@ var T = {
     "price.intro":"El paquete se paga por adelantado y las clases las agendas a tu ritmo. Por paquete, cada clase sale más barata.",
     "price.nl.1":"Clase de prueba","price.nl.1s":"25 minutos, presentación y prueba de nivel",
     "price.nl.2":"Clase suelta","price.nl.2s":"50 minutos, individual",
-    "price.nl.3":"Paquete de 4 clases","price.nl.3s":"Una vez por semana","price.nl.7":"Paquete de 8 clases","price.nl.7s":"Dos veces por semana",
-    "price.nl.4":"Paquete de 12 clases","price.nl.4s":"Tres veces por semana, el más económico",
+    "price.nl.3":"Paquete de 4 clases","price.nl.3s":"Una vez por semana, €&nbsp;12 de descuento","price.nl.7":"Paquete de 8 clases","price.nl.7s":"Dos veces por semana, €&nbsp;40 de descuento",
+    "price.nl.4":"Paquete de 12 clases","price.nl.4s":"Tres veces por semana, €&nbsp;84 de descuento",
     "price.nl.5":"Clase en grupo","price.nl.5s":"Por persona y clase, máximo seis participantes",
     "price.nl.6":"Empresas e in-company","price.nl.6s":"Con factura, presupuesto a medida",
     "price.from85":"desde € 85","price.from65":"desde € 65",
@@ -1272,14 +1282,14 @@ function fillTokens(s, v){ return s.replace(/\{(\w+)\}/g, function(m, k){ return
    Pas je dit aan, pas dan ook de lijst "Alle prijzen" in de pagina aan. */
 var LESPRIJS = [65, 64, 63, 62, 61.5, 61, 60.5, 60, 59.5, 59, 58.5, 58];
 var CALC = {
-  nl:{one:"1 losse les", pack:"Pakket van {n} lessen, {p} per les",
-      more:"Hoe meer lessen, hoe lager de prijs per les.", save:"Je bespaart {s} vergeleken met losse lessen.",
+  nl:{one:"1 losse les", pack:"Pakket\u00a0van\u00a0{n}\u00a0lessen, {p}\u00a0per\u00a0les",
+      more:"Vanaf 2 lessen per maand krijg je korting.", save:"{n} losse lessen kosten samen {l}.", off:"{s} korting",
       wa:"Hoi Scip, ik wil graag {n} lessen per maand van {m} minuten ({t} per maand). Kan dat?", wa1:"Hoi Scip, ik wil graag 1 les per maand van {m} minuten ({t}). Kan dat?"},
-  en:{one:"1 single lesson", pack:"Package of {n} lessons, {p} per lesson",
-      more:"The more lessons, the lower the price per lesson.", save:"You save {s} compared to single lessons.",
+  en:{one:"1 single lesson", pack:"Package\u00a0of\u00a0{n}\u00a0lessons, {p}\u00a0per\u00a0lesson",
+      more:"You get a discount from 2 lessons per month.", save:"{n} single lessons cost {l} in total.", off:"{s} discount",
       wa:"Hi Scip, I'd like {n} lessons of {m} minutes per month ({t} per month). Is that possible?", wa1:"Hi Scip, I'd like 1 lesson of {m} minutes per month ({t}). Is that possible?"},
-  es:{one:"1 clase suelta", pack:"Paquete de {n} clases, {p} por clase",
-      more:"Cuantas más clases, más bajo es el precio por clase.", save:"Ahorras {s} en comparación con clases sueltas.",
+  es:{one:"1 clase suelta", pack:"Paquete\u00a0de\u00a0{n}\u00a0clases, {p}\u00a0por\u00a0clase",
+      more:"Desde 2 clases al mes tienes descuento.", save:"{n} clases sueltas cuestan {l} en total.", off:"{s} de descuento",
       wa:"Hola Scip, me gustaría tomar {n} clases de {m} minutos al mes ({t} al mes). ¿Es posible?", wa1:"Hola Scip, me gustaría tomar 1 clase de {m} minutos al mes ({t}). ¿Es posible?"}
 };
 function euro(x){
@@ -1293,10 +1303,11 @@ function calcPrice(){
   var f = document.getElementById("calc"); if(!f) return;
   var n = +f.querySelector('[name="calc-n"]:checked').value, m = +f.querySelector('[name="calc-m"]:checked').value;
   var c = CALC[LANG] || CALC.nl, p = lesPrijs(n, m);
-  var v = {n:n, m:m, p:euro(p), t:euro(n * p), s:euro(n * (lesPrijs(1, m) - p))};
+  var v = {n:n, m:m, p:euro(p), t:euro(n * p), l:euro(n * lesPrijs(1, m)), s:euro(n * (lesPrijs(1, m) - p))};
   document.getElementById("calc-total").textContent = v.t;
   document.getElementById("calc-line").textContent = fillTokens(n === 1 ? c.one : c.pack, v);
   document.getElementById("calc-tip").textContent = fillTokens(n === 1 ? c.more : c.save, v);
+  document.getElementById("calc-off").textContent = n === 1 ? "" : fillTokens(c.off, v);
   document.getElementById("calc-wa").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(fillTokens(n === 1 ? c.wa1 : c.wa, v));
 }
 (function(){
