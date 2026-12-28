@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proefles boeken | Scipio Reimeringer</title>
-<meta name="description" content="Boek online een proefles Nederlands van 25 minuten met Scipio Reimeringer. Kies zelf een dag en tijd.">
+<title>Proefles Nederlands boeken | Scipio Reimeringer</title>
+<meta name="description" content="Boek online een proefles Nederlands van 25 minuten voor € 10. Kies zelf een dag en tijd in mijn agenda.">
 <meta name="referrer" content="strict-origin">
 <link rel="canonical" href="https://www.learnwithscip.com/book">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,7 +12,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="Proefles boeken | Scipio Reimeringer">
 <meta property="og:image" content="https://www.learnwithscip.com/og.jpg?v=3">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;800&family=Karla:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;800&family=Karla:wght@400;700&display=swap">
 <style>
   :root{color-scheme:only light;--ground:#fff;--tint:#eef3f2;--ink:#1d4347;--muted:#5a706d;--teal:#0a6b66;--teal-deep:#084f4b;--teal-soft:#dbeae8;--coral:#d0523a;--coral-dark:#b8432d;--coral-soft:#fae5df;--line:#dbe4e2;--line-strong:#b8c9c5;
     --display:"Epilogue","Trebuchet MS",sans-serif;--body:"Karla",system-ui,sans-serif;--radius:12px}
@@ -160,6 +162,7 @@
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   if(LOCAL && new URLSearchParams(location.search).get("api")) API = new URLSearchParams(location.search).get("api");   // alleen om lokaal te testen
   var WHATSAPP = "352661760347";
+  var PORTUGEES_AAN = false;   // Portugees als vierde taal: zet dit hier en ook in de gewone index.html op true
 
   var T = {
     nl:{s1:"Niveau",s2:"Tijd",s3:"Jouw gegevens",q1:"Hoe goed is je Nederlands nu?",q1p:"Ongeveer is goed genoeg.",q2:"Wanneer heb je tijd?",q2p:"Kies een groene dag en daarna een tijd.",q3:"Bijna klaar. Wie ben je?",change:"wijzig",optional:"(mag leeg blijven)",payLater:"Je krijgt van mij een bericht met hoe je kunt betalen.",title:"Proefles boeken",loading:"Even laden…",closedH:"Online boeken kan nu even niet",closedP:"Stuur me een bericht op WhatsApp, dan plannen we samen een proefles.",wa:"Plan via WhatsApp",
@@ -331,6 +334,22 @@
   ["Europe/Amsterdam", tz].forEach(function(z){ if(zones.indexOf(z) < 0) zones.unshift(z); });
   zones.forEach(function(z){ $("tz").add(new Option(z.replace(/_/g, " "), z)); }); $("tz").value = tz;
   load();
+
+  if(PORTUGEES_AAN){
+    var ps = document.createElement("script");
+    ps.src = "/pt.js";
+    ps.onload = function(){
+      T.pt = PT.book; LOC.pt = "pt-BR";
+      var b = document.querySelector(".langs button").cloneNode(true), was = "";
+      b.textContent = "PT"; b.lang = b.dataset.lang = "pt"; b.setAttribute("aria-label", "Português");
+      b.onclick = function(){ lang = "pt"; try{ localStorage.setItem("scipio-lang", lang); }catch(e){} show(); };
+      document.querySelector(".langs").appendChild(b);
+      try{ was = localStorage.getItem("scipio-lang") || ""; }catch(e){}
+      if(was === "pt" || !was && /^pt/i.test(navigator.language)) lang = "pt";
+      show();
+    };
+    document.head.appendChild(ps);
+  }
 })();
 </script>
 </body>
