@@ -291,7 +291,7 @@
   .calc-out{background:var(--tint);border-radius:var(--radius);padding:16px 18px;}
   .calc-total strong{font-family:var(--display);font-weight:600;font-size:2rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
   .calc-tip{font-size:.88rem;color:var(--teal-deep);margin-top:6px;}
-  .calc-tip:empty{display:none;}
+  .calc-total span{display:inline-block;}
   .calc .btn{justify-content:center;text-align:center;}
   .fineprint{font-size:.85rem;color:var(--muted);margin-top:18px;max-width:70ch;}
 
@@ -786,8 +786,9 @@
           <h3 data-i18n="price.nl.h">Alle prijzen</h3>
           <div class="prow"><span class="what" data-i18n="price.nl.1">Proefles<small data-i18n="price.nl.1s">25 minuten, kennismaking en niveaubepaling</small></span><span class="amt">€ 10</span></div>
           <div class="prow"><span class="what" data-i18n="price.nl.2">Losse les<small data-i18n="price.nl.2s">50 minuten, één op één</small></span><span class="amt">€ 65</span></div>
-          <div class="prow"><span class="what" data-i18n="price.nl.3">Pakket vanaf 4 lessen<small data-i18n="price.nl.3s">50 minuten per les</small></span><span class="amt" data-i18n="price.pl4">€&nbsp;62 per les</span></div>
-          <div class="prow best"><span class="what" data-i18n="price.nl.4">Pakket vanaf 10 lessen<small data-i18n="price.nl.4s">50 minuten per les, het voordeligst</small></span><span class="amt" data-i18n="price.pl10">€&nbsp;59 per les</span></div>
+          <div class="prow"><span class="what" data-i18n="price.nl.3">Pakket van 4 lessen<small data-i18n="price.nl.3s">Eén keer per week</small></span><span class="amt" data-i18n="price.pl4">€&nbsp;62 per les</span></div>
+          <div class="prow"><span class="what" data-i18n="price.nl.7">Pakket van 8 lessen<small data-i18n="price.nl.7s">Twee keer per week</small></span><span class="amt" data-i18n="price.pl8">€&nbsp;60 per les</span></div>
+          <div class="prow best"><span class="what" data-i18n="price.nl.4">Pakket van 12 lessen<small data-i18n="price.nl.4s">Drie keer per week, het voordeligst</small></span><span class="amt" data-i18n="price.pl12">€&nbsp;58 per les</span></div>
           <div class="prow"><span class="what" data-i18n="price.nl.5">Groepsles<small data-i18n="price.nl.5s">Per persoon per les, maximaal zes deelnemers</small></span><span class="amt">€ 25</span></div>
           <div class="prow"><span class="what" data-i18n="price.nl.6">Zakelijk en incompany<small data-i18n="price.nl.6s">Op factuur, offerte op maat</small></span><span class="amt" data-i18n="price.from85">vanaf € 85</span></div>
           <p class="calc-hint" data-i18n="price.same">Een les van 25 minuten kost de helft. Voor kinderen en jongeren gelden dezelfde prijzen.</p>
@@ -1021,7 +1022,7 @@ var T = {
     "calc.m":"How long is a lesson?","calc.50":"50 minutes","calc.25":"25 minutes","calc.pm":"per month",
     "calc.cta":"Request this on WhatsApp","calc.free":"No subscription: you pay per package, in advance.",
     "price.same":"A 25-minute lesson costs half. Prices for children and teenagers are the same.",
-    "price.pl4":"€&nbsp;62 per lesson","price.pl10":"€&nbsp;59 per lesson",
+    "price.pl4":"€&nbsp;62 per lesson","price.pl8":"€&nbsp;60 per lesson","price.pl12":"€&nbsp;58 per lesson",
     "price.nl.h":"All prices",
     "serv.kids.h":"Children and teenagers",
     "serv.kids.sub":"For children growing up abroad or at school in the Netherlands.",
@@ -1085,8 +1086,8 @@ var T = {
     "price.intro":"You buy a package in advance and schedule the lessons at your own pace. Packages cost less per lesson.",
     "price.nl.1":"Trial lesson","price.nl.1s":"25 minutes, introduction and level check",
     "price.nl.2":"Single lesson","price.nl.2s":"50 minutes, one-to-one",
-    "price.nl.3":"Package of 4 lessons or more","price.nl.3s":"50 minutes per lesson",
-    "price.nl.4":"Package of 10 lessons or more","price.nl.4s":"50 minutes per lesson, best value",
+    "price.nl.3":"Package of 4 lessons","price.nl.3s":"Once a week","price.nl.7":"Package of 8 lessons","price.nl.7s":"Twice a week",
+    "price.nl.4":"Package of 12 lessons","price.nl.4s":"Three times a week, best value",
     "price.nl.5":"Group lesson","price.nl.5s":"Per person per lesson, six people maximum",
     "price.nl.6":"Business and in-company","price.nl.6s":"Invoiced, quote on request",
     "price.from85":"from € 85","price.from65":"from € 65",
@@ -1138,7 +1139,7 @@ var T = {
     "calc.m":"¿Cuánto dura una clase?","calc.50":"50 minutos","calc.25":"25 minutos","calc.pm":"al mes",
     "calc.cta":"Pídelo por WhatsApp","calc.free":"Sin suscripción: pagas por paquete, por adelantado.",
     "price.same":"Una clase de 25 minutos cuesta la mitad. Para niños y adolescentes los precios son los mismos.",
-    "price.pl4":"€&nbsp;62 por clase","price.pl10":"€&nbsp;59 por clase",
+    "price.pl4":"€&nbsp;62 por clase","price.pl8":"€&nbsp;60 por clase","price.pl12":"€&nbsp;58 por clase",
     "price.nl.h":"Todos los precios",
     "serv.kids.h":"Niños y adolescentes",
     "serv.kids.sub":"Para niños que crecen en el extranjero o que van a la escuela en los Países Bajos.",
@@ -1202,8 +1203,8 @@ var T = {
     "price.intro":"El paquete se paga por adelantado y las clases las agendas a tu ritmo. Por paquete, cada clase sale más barata.",
     "price.nl.1":"Clase de prueba","price.nl.1s":"25 minutos, presentación y prueba de nivel",
     "price.nl.2":"Clase suelta","price.nl.2s":"50 minutos, individual",
-    "price.nl.3":"Paquete desde 4 clases","price.nl.3s":"50 minutos por clase",
-    "price.nl.4":"Paquete desde 10 clases","price.nl.4s":"50 minutos por clase, el más económico",
+    "price.nl.3":"Paquete de 4 clases","price.nl.3s":"Una vez por semana","price.nl.7":"Paquete de 8 clases","price.nl.7s":"Dos veces por semana",
+    "price.nl.4":"Paquete de 12 clases","price.nl.4s":"Tres veces por semana, el más económico",
     "price.nl.5":"Clase en grupo","price.nl.5s":"Por persona y clase, máximo seis participantes",
     "price.nl.6":"Empresas e in-company","price.nl.6s":"Con factura, presupuesto a medida",
     "price.from85":"desde € 85","price.from65":"desde € 65",
@@ -1267,18 +1268,18 @@ function courseVars(){
 function fillTokens(s, v){ return s.replace(/\{(\w+)\}/g, function(m, k){ return v[k] !== undefined ? v[k] : m; }); }
 
 /* ---------- prijs berekenen ----------
-   Prijs per les van 50 minuten, vanaf dat aantal lessen. 25 minuten is de helft.
+   Prijs per les van 50 minuten bij 1, 2, 3 ... 12 lessen per maand. 25 minuten is de helft.
    Pas je dit aan, pas dan ook de lijst "Alle prijzen" in de pagina aan. */
-var LESPRIJS = [{vanaf:10, prijs:59}, {vanaf:4, prijs:62}, {vanaf:1, prijs:65}];
+var LESPRIJS = [65, 64, 63, 62, 61.5, 61, 60.5, 60, 59.5, 59, 58.5, 58];
 var CALC = {
-  nl:{one:"1 losse les", few:"{n} losse lessen, {p} per les", pack:"Pakket van {n} lessen, {p} per les",
-      tip:"Tip: neem {k} lessen in één keer, dan betaal je {q} per les.",
+  nl:{one:"1 losse les", pack:"Pakket van {n} lessen, {p} per les",
+      more:"Hoe meer lessen, hoe lager de prijs per les.", save:"Je bespaart {s} vergeleken met losse lessen.",
       wa:"Hoi Scip, ik wil graag {n} lessen per maand van {m} minuten ({t} per maand). Kan dat?", wa1:"Hoi Scip, ik wil graag 1 les per maand van {m} minuten ({t}). Kan dat?"},
-  en:{one:"1 single lesson", few:"{n} single lessons, {p} per lesson", pack:"Package of {n} lessons, {p} per lesson",
-      tip:"Tip: take {k} lessons at once and you pay {q} per lesson.",
+  en:{one:"1 single lesson", pack:"Package of {n} lessons, {p} per lesson",
+      more:"The more lessons, the lower the price per lesson.", save:"You save {s} compared to single lessons.",
       wa:"Hi Scip, I'd like {n} lessons of {m} minutes per month ({t} per month). Is that possible?", wa1:"Hi Scip, I'd like 1 lesson of {m} minutes per month ({t}). Is that possible?"},
-  es:{one:"1 clase suelta", few:"{n} clases sueltas, {p} por clase", pack:"Paquete de {n} clases, {p} por clase",
-      tip:"Consejo: toma {k} clases de una vez y pagas {q} por clase.",
+  es:{one:"1 clase suelta", pack:"Paquete de {n} clases, {p} por clase",
+      more:"Cuantas más clases, más bajo es el precio por clase.", save:"Ahorras {s} en comparación con clases sueltas.",
       wa:"Hola Scip, me gustaría tomar {n} clases de {m} minutos al mes ({t} al mes). ¿Es posible?", wa1:"Hola Scip, me gustaría tomar 1 clase de {m} minutos al mes ({t}). ¿Es posible?"}
 };
 function euro(x){
@@ -1286,16 +1287,16 @@ function euro(x){
   return "€\u00a0" + (LANG === "en" ? s : s.replace(".", ","));
 }
 function lesPrijs(n, min){
-  return LESPRIJS.filter(function(r){ return n >= r.vanaf; })[0].prijs * (min === 25 ? 0.5 : 1);
+  return LESPRIJS[n - 1] * (min === 25 ? 0.5 : 1);
 }
 function calcPrice(){
   var f = document.getElementById("calc"); if(!f) return;
   var n = +f.querySelector('[name="calc-n"]:checked').value, m = +f.querySelector('[name="calc-m"]:checked').value;
-  var c = CALC[LANG] || CALC.nl, p = lesPrijs(n, m), k = n === 1 ? 5 : 10;   /* pakketten zijn 6 maanden geldig */
-  var v = {n:n, m:m, p:euro(p), t:euro(n * p), k:k, q:euro(lesPrijs(k, m))};
+  var c = CALC[LANG] || CALC.nl, p = lesPrijs(n, m);
+  var v = {n:n, m:m, p:euro(p), t:euro(n * p), s:euro(n * (lesPrijs(1, m) - p))};
   document.getElementById("calc-total").textContent = v.t;
-  document.getElementById("calc-line").textContent = fillTokens(n === 1 ? c.one : n < 4 ? c.few : c.pack, v);
-  document.getElementById("calc-tip").textContent = n < 10 ? fillTokens(c.tip, v) : "";
+  document.getElementById("calc-line").textContent = fillTokens(n === 1 ? c.one : c.pack, v);
+  document.getElementById("calc-tip").textContent = fillTokens(n === 1 ? c.more : c.save, v);
   document.getElementById("calc-wa").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(fillTokens(n === 1 ? c.wa1 : c.wa, v));
 }
 (function(){
