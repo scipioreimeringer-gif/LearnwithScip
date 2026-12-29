@@ -587,7 +587,7 @@
             <dt data-i18n="c.k2">Lessen</dt><dd data-i18n="c.v2" data-fill>8 lessen van 50 minuten, één avond per week via Zoom (Nederlandse tijd)</dd>
             <dt data-i18n="c.k3">Niveau</dt><dd data-i18n="c.v3" data-fill>A1 en A2</dd>
             <dt data-i18n="c.k5">Prijs</dt><dd data-i18n="c.v5" data-fill><strong>€ 200</strong> (€ 25 per les)</dd>
-            <dt data-i18n="c.k7">Betalen</dt><dd data-i18n="c.v7" data-fill>Pas als je groep zeker doorgaat, vanaf 4 mensen</dd>
+            <dt data-i18n="c.k7">Betalen</dt><dd data-i18n="c.v7" data-fill>Vooraf, je krijgt van mij een bericht</dd>
           </dl>
         </div>
 
@@ -634,7 +634,7 @@
           <label class="check"><input type="checkbox" name="nieuwsbrief" value="ja"><span data-i18n="f.news">Stuur me ook de nieuwsbrief en de gratis pdf</span></label>
           <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn btn-primary" type="submit" data-i18n="f.send">Zet me op de lijst</button>
-          <p class="small" data-i18n="f.small" data-fill>Inschrijven is gratis en vrijblijvend. Je hoort van me of je groep doorgaat.</p>
+          <p class="small" data-i18n="f.small" data-fill>De groep gaat door. Na je inschrijving stuur ik je de dag, de tijd en hoe je betaalt.</p>
           <p class="fmsg" role="status" hidden></p>
         </form>
       </div>
@@ -878,9 +878,9 @@ var T = {
     "c.v2":"{weeks} lessen van {minutes} minuten, één avond per week via Zoom (Nederlandse tijd)",
     "c.v3":"{levels}",
     "c.v5":"<strong>€ {total}</strong> (€ {price} per les)",
-    "c.v7":"Pas als je groep zeker doorgaat, vanaf {min} mensen",
+    "c.v7":"Vooraf, je krijgt van mij een bericht",
     "f.small":"Inschrijven is gratis en vrijblijvend. Uiterlijk {deadline} hoor je of je groep doorgaat.",
-    "f.small2":"Inschrijven is gratis en vrijblijvend. Je hoort van me of je groep doorgaat."
+    "f.small2":"De groep gaat door. Na je inschrijving stuur ik je de dag, de tijd en hoe je betaalt."
   },
   en: {
     "ann.t":"Group course starts on {startkort}.",
@@ -965,7 +965,7 @@ var T = {
     "c.k5":"Price",
     "c.v5":"<strong>€ {total}</strong> (€ {price} per lesson)",
     "c.k7":"Payment",
-    "c.v7":"Only once your group is confirmed, from {min} people",
+    "c.v7":"In advance, I'll send you a message",
     "f.h":"Sign up",
     "f.naam":"Name",
     "f.email":"Email address",
@@ -1043,7 +1043,7 @@ var T = {
     "final.p":"Book a trial lesson yourself, or send me a message first. You'll hear back within a day.",
     "final.cta":"Message me on WhatsApp",
     "foot.left":"Scipio Reimeringer · Online Dutch lessons",
-    "f.small2":"Signing up is free and without obligation. I'll let you know whether your group goes ahead."
+    "f.small2":"The group is going ahead. After you sign up, I'll send you the day, the time and how to pay."
   },
   es: {
     "ann.t":"El curso en grupo empieza el {startkort}.",
@@ -1128,7 +1128,7 @@ var T = {
     "c.k5":"Precio",
     "c.v5":"<strong>€ {total}</strong> (€ {price} por clase)",
     "c.k7":"Pago",
-    "c.v7":"Solo cuando tu grupo esté confirmado, a partir de {min} personas",
+    "c.v7":"Por adelantado, te mando un mensaje",
     "f.h":"Apúntate",
     "f.naam":"Nombre",
     "f.email":"Email",
@@ -1206,7 +1206,7 @@ var T = {
     "final.p":"Reserva tú mismo una clase de prueba, o escríbeme primero. Te respondo en un día.",
     "final.cta":"Escríbeme por WhatsApp",
     "foot.left":"Scipio Reimeringer · Clases de neerlandés en línea",
-    "f.small2":"Apuntarte es gratis y sin compromiso. Te aviso si tu grupo sale adelante."
+    "f.small2":"El grupo sale adelante. Después de apuntarte te mando el día, la hora y cómo pagar."
   }
 };
 
@@ -1229,13 +1229,13 @@ var LANG = "nl";
 var DEADLINE_VOORBIJ = new Date() > new Date(COURSE.deadline + "T23:59:59");   // dan noemen we die datum niet meer
 var MSG = {
   nl:{req:"Vul je naam en een geldig e-mailadres in.",reqLvl:"Kies ook je niveau.",reqMail:"Vul een geldig e-mailadres in.",sending:"Even geduld...",
-      okCourse:"Je staat op de lijst! Uiterlijk {deadline} hoor je van me over je groep.",okCourse2:"Je staat op de lijst! Je hoort van me over je groep.",okFree:"Top, je staat erop. Ik mail je de datum van de volgende gratis les.",okPdf:"Top! Hier is je pdf:",okQuiz:"Top! Je krijgt oefeningen voor {lvl} in je mail.",
+      okCourse:"Je staat op de lijst! Uiterlijk {deadline} hoor je van me over je groep.",okCourse2:"Je staat op de lijst! Ik stuur je de dag en de tijd.",okFree:"Top, je staat erop. Ik mail je de datum van de volgende gratis les.",okPdf:"Top! Hier is je pdf:",okQuiz:"Top! Je krijgt oefeningen voor {lvl} in je mail.",
       wa:"Bijna klaar: je bericht staat klaar in WhatsApp. Druk daar nog even op verzenden.",err:"Er ging iets mis. Stuur me anders even een bericht op WhatsApp."},
   en:{req:"Please fill in your name and a valid email address.",reqLvl:"Please choose your level too.",reqMail:"Please fill in a valid email address.",sending:"One moment...",
-      okCourse:"You're on the list! By {deadline} you'll hear from me about your group.",okCourse2:"You're on the list! You'll hear from me about your group.",okFree:"Great, you're in. I'll email you the date of the next free class.",okPdf:"Great! Here's your PDF:",okQuiz:"Great! You'll get exercises for {lvl} in your inbox.",
+      okCourse:"You're on the list! By {deadline} you'll hear from me about your group.",okCourse2:"You're on the list! I'll send you the day and the time.",okFree:"Great, you're in. I'll email you the date of the next free class.",okPdf:"Great! Here's your PDF:",okQuiz:"Great! You'll get exercises for {lvl} in your inbox.",
       wa:"Almost done: your message is ready in WhatsApp. Just press send there.",err:"Something went wrong. Feel free to message me on WhatsApp instead."},
   es:{req:"Escribe tu nombre y un email válido.",reqLvl:"Elige también tu nivel.",reqMail:"Escribe un email válido.",sending:"Un momento...",
-      okCourse:"¡Ya estás en la lista! Antes del {deadline} te escribo sobre tu grupo.",okCourse2:"¡Ya estás en la lista! Te escribo sobre tu grupo.",okFree:"Genial, estás dentro. Te mando por email la fecha de la próxima clase gratis.",okPdf:"¡Genial! Aquí tienes tu PDF:",okQuiz:"¡Genial! Recibirás ejercicios de {lvl} en tu email.",
+      okCourse:"¡Ya estás en la lista! Antes del {deadline} te escribo sobre tu grupo.",okCourse2:"¡Ya estás en la lista! Te mando el día y la hora.",okFree:"Genial, estás dentro. Te mando por email la fecha de la próxima clase gratis.",okPdf:"¡Genial! Aquí tienes tu PDF:",okQuiz:"¡Genial! Recibirás ejercicios de {lvl} en tu email.",
       wa:"Casi listo: tu mensaje está preparado en WhatsApp. Solo pulsa enviar.",err:"Algo salió mal. Escríbeme por WhatsApp si quieres."}
 };
 var LOCALE = {nl:"nl-NL", en:"en-GB", es:"es-ES"};
