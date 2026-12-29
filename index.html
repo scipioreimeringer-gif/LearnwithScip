@@ -692,6 +692,7 @@
               <label class="sr-only" for="ff-email" data-i18n="f.email">E-mailadres</label>
               <input id="ff-email" name="email" type="email" required autocomplete="email" data-i18n-ph="free.ph" placeholder="jouw@email.nl">
               <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <label class="check"><input type="checkbox" name="nieuwsbrief" value="ja"><span data-i18n="free.2.news">Stuur me ook de nieuwsbrief</span></label>
               <button class="btn btn-ghost" type="submit" data-i18n="free.2.btn">Ik doe mee</button>
               <p class="fmsg" role="status" hidden></p>
             </form>
@@ -1019,6 +1020,7 @@ var T = {
     "free.2.h":"Free group class",
     "free.2.p":"Once a month, 30 minutes online with other learners. I'll email you the date and the link.",
     "free.ph":"you@email.com",
+    "free.2.news":"Also send me the newsletter",
     "free.2.btn":"Count me in",
     "free.3.h":"Free PDF: the twenty hardest grammar points",
     "free.3.p":"After that you get a short email every two weeks with a fun fact and an exercise. Unsubscribe any time.",
@@ -1182,6 +1184,7 @@ var T = {
     "free.2.h":"Clase en grupo gratis",
     "free.2.p":"Una vez al mes, 30 minutos en línea con otros alumnos. Te mando la fecha y el enlace por email.",
     "free.ph":"tu@email.com",
+    "free.2.news":"Mándame también la newsletter",
     "free.2.btn":"Me apunto",
     "free.3.h":"PDF gratis: los veinte puntos de gramática más difíciles",
     "free.3.p":"Después recibes cada dos semanas un email corto con un dato curioso y un ejercicio. Te puedes dar de baja cuando quieras.",
@@ -1356,10 +1359,10 @@ function sendLead(form, subject, data, okText, waLines, onOk){
   var ff = document.getElementById("free-form");
   if(ff) ff.addEventListener("submit", function(e){
     e.preventDefault();
-    var M = MSG[LANG] || MSG.nl, email = ff.elements.email.value.trim();
+    var M = MSG[LANG] || MSG.nl, email = ff.elements.email.value.trim(), news = ff.elements.nieuwsbrief.checked;
     if(!isMail(email)){ showMsg(ff, M.reqMail, true); return; }
-    sendLead(ff, "Gratis groepsles: " + email, {email:email, aanmelding:"gratis groepsles + nieuwsbrief"}, M.okFree,
-      ["Hoi Scip, ik wil graag meedoen met de gratis groepsles.", "E-mail: " + email]);
+    sendLead(ff, "Gratis groepsles: " + email, {email:email, aanmelding:"gratis groepsles", nieuwsbrief: news ? "ja" : "nee"}, M.okFree,
+      ["Hoi Scip, ik wil graag meedoen met de gratis groepsles.", "E-mail: " + email, "Nieuwsbrief: " + (news ? "ja" : "nee")]);
   });
 
   // pdf + nieuwsbrief
